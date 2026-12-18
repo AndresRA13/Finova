@@ -19,6 +19,7 @@ import {
   compressImageToDataURL,
   computeProfileCompletion,
   detectBrowserTimezone,
+  detectDeviceInfo,
   formatAuthDate,
   getBannerTheme,
 } from '../../utils/profile';
@@ -43,7 +44,6 @@ function ProfileContent({ user, avatarIcon, profileData, loginHistory }) {
     transactions,
     budgets,
     stats,
-    settings,
     lockEnabled,
     pinEnabled,
     biometricEnabled,
@@ -1157,17 +1157,22 @@ function ProfileContent({ user, avatarIcon, profileData, loginHistory }) {
               </div>
 
               <p className="text-xs m-0" style={{ color: 'var(--text-muted)' }}>
-                Elige un único método para proteger Finova: código PIN o huella digital.
+                Elige un único método para proteger este dispositivo: código PIN o huella digital.
               </p>
 
-              {settings?.pinConfig?.method === 'biometric' && !biometricEnabled && (
-                <div className="rounded-xl p-2.5 border text-[11px] font-medium flex items-start gap-2 bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300">
-                  <i className="fa-solid fa-circle-info mt-0.5 shrink-0" aria-hidden="true" />
-                  <span>
-                    La huella digital está vinculada a otro dispositivo. Actívala en este navegador o elige usar código PIN.
-                  </span>
-                </div>
-              )}
+              <div
+                className="rounded-xl p-2.5 border text-[11px] font-medium flex items-start gap-2"
+                style={{
+                  backgroundColor: 'var(--accent-brand-dim)',
+                  borderColor: 'var(--accent-brand-ring)',
+                  color: 'var(--brand-adaptive)',
+                }}
+              >
+                <i className={`fa-solid ${getDeviceIcon(detectDeviceInfo().deviceType)} mt-0.5 shrink-0`} aria-hidden="true" />
+                <span>
+                  Ajuste independiente para <strong>{detectDeviceInfo().label}</strong>: puedes usar huella en tu teléfono y código PIN en tu PC sin que se reemplacen entre sí.
+                </span>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {/* PIN Card */}

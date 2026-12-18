@@ -17,6 +17,7 @@ import {
   registerBiometricCredential,
   verifyBiometricCredential,
 } from '../utils/biometric';
+import { detectDeviceInfo } from '../utils/profile';
 import {
   addOneMonthYMD,
   computeDefaultNextBillingDate,
@@ -41,6 +42,19 @@ const DEFAULT_SETTINGS = {
 };
 
 const EMPTY_LIST = [];
+
+function getLocalDeviceId() {
+  if (typeof window === 'undefined') return 'device-default';
+  let id = localStorage.getItem('finova_device_id');
+  if (!id) {
+    id =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `dev-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    localStorage.setItem('finova_device_id', id);
+  }
+  return id;
+}
 
 function mapSnapshotList(snapshot) {
   const data = snapshot.val();
@@ -295,50 +309,15 @@ export function FinovaProvider({ children }) {
         }
       }
 
-      if (typeof data.lockTimeoutSec === 'number' && data.lockTimeoutSec >= 0) {
+      // Security lock method & timeout are intentionally per-device (stored in localStorage)
+      // so e.g. phone can use Fingerprint while PC uses PIN independently without overwriting each other.
+      if (
+        typeof data.lockTimeoutSec === 'number' &&
+        data.lockTimeoutSec >= 0 &&
+        localStorage.getItem('finova_lock_timeout_sec') === null
+      ) {
         setLockTimeoutSec(data.lockTimeoutSec);
         localStorage.setItem('finova_lock_timeout_sec', String(data.lockTimeoutSec));
-      }
-
-      if (data.pinConfig) {
-        const cfg = data.pinConfig;
-        const remoteMethod =
-          cfg.method || (cfg.enabled && cfg.pin ? 'pin' : 'none');
-
-        if (remoteMethod === 'pin' && cfg.pin) {
-          setLockMethod('pin');
-          setPinCode(cfg.pin);
-          setBiometricCredId(null);
-          localStorage.setItem('finova_lock_method', 'pin');
-          localStorage.setItem('finova_pin_enabled', 'true');
-          localStorage.setItem('finova_pin_code', cfg.pin);
-          localStorage.removeItem('finova_biometric_cred_id');
-        } else if (remoteMethod === 'biometric') {
-          const localBioId = getStoredBiometricCredentialId();
-          setPinCode(null);
-          localStorage.removeItem('finova_pin_enabled');
-          localStorage.removeItem('finova_pin_code');
-          localStorage.removeItem('zenly_pin_enabled');
-          localStorage.removeItem('zenly_pin_code');
-          if (localBioId) {
-            setLockMethod('biometric');
-            setBiometricCredId(localBioId);
-            localStorage.setItem('finova_lock_method', 'biometric');
-          } else {
-            setLockMethod('none');
-            setBiometricCredId(null);
-            setIsAppLocked(false);
-          }
-        } else {
-          setLockMethod('none');
-          setPinCode(null);
-          setBiometricCredId(null);
-          setIsAppLocked(false);
-          localStorage.setItem('finova_lock_method', 'none');
-          localStorage.removeItem('finova_pin_enabled');
-          localStorage.removeItem('finova_pin_code');
-          localStorage.removeItem('finova_biometric_cred_id');
-        }
       }
     });
 
@@ -404,7 +383,14 @@ export function FinovaProvider({ children }) {
 
   const setupPin = useCallback(
     async (newPin) => {
-      const pinConfig = { enabled: true, method: 'pin', pin: newPin };
+      const deviceId = getLocalDeviceId();
+      const deviceInfo = detectDeviceInfo();
+      const deviceMeta = {
+        method: 'pin',
+        label: deviceInfo.label,
+        deviceType: deviceInfo.deviceType,
+        updatedAt: new Date().toISOString(),
+      };
       setLockMethod('pin');
       setPinCode(newPin);
       setBiometricCredId(null);
@@ -412,9 +398,8 @@ export function FinovaProvider({ children }) {
       localStorage.setItem('finova_pin_enabled', 'true');
       localStorage.setItem('finova_pin_code', newPin);
       localStorage.removeItem('finova_biometric_cred_id');
-      setRawSettings((prev) => ({ ...prev, pinConfig }));
       if (uid) {
-        await set(ref(db, `users/${uid}/settings/pinConfig`), pinConfig);
+        await set(ref(db, `users/${uid}/settings/deviceLocks/${deviceId}`), deviceMeta);
       }
     },
     [uid]
@@ -430,7 +415,14 @@ export function FinovaProvider({ children }) {
       });
       if (!res.success) return res;
 
-      const pinConfig = { enabled: false, method: 'biometric', pin: null };
+      const deviceId = getLocalDeviceId();
+      const deviceInfo = detectDeviceInfo();
+      const deviceMeta = {
+        method: 'biometric',
+        label: deviceInfo.label,
+        deviceType: deviceInfo.deviceType,
+        updatedAt: new Date().toISOString(),
+      };
       setLockMethod('biometric');
       setBiometricCredId(res.credentialId);
       setPinCode(null);
@@ -441,9 +433,8 @@ export function FinovaProvider({ children }) {
       localStorage.removeItem('finova_pin_code');
       localStorage.removeItem('zenly_pin_enabled');
       localStorage.removeItem('zenly_pin_code');
-      setRawSettings((prev) => ({ ...prev, pinConfig }));
       if (uid) {
-        await set(ref(db, `users/${uid}/settings/pinConfig`), pinConfig);
+        await set(ref(db, `users/${uid}/settings/deviceLocks/${deviceId}`), deviceMeta);
       }
       return { success: true };
     } finally {
@@ -465,7 +456,14 @@ export function FinovaProvider({ children }) {
   }, [biometricCredId]);
 
   const disableSecurityLock = useCallback(async () => {
-    const pinConfig = { enabled: false, method: 'none', pin: null };
+    const deviceId = getLocalDeviceId();
+    const deviceInfo = detectDeviceInfo();
+    const deviceMeta = {
+      method: 'none',
+      label: deviceInfo.label,
+      deviceType: deviceInfo.deviceType,
+      updatedAt: new Date().toISOString(),
+    };
     setLockMethod('none');
     setPinCode(null);
     setBiometricCredId(null);
@@ -476,9 +474,8 @@ export function FinovaProvider({ children }) {
     localStorage.removeItem('finova_biometric_cred_id');
     localStorage.removeItem('zenly_pin_enabled');
     localStorage.removeItem('zenly_pin_code');
-    setRawSettings((prev) => ({ ...prev, pinConfig }));
     if (uid) {
-      await set(ref(db, `users/${uid}/settings/pinConfig`), pinConfig);
+      await set(ref(db, `users/${uid}/settings/deviceLocks/${deviceId}`), deviceMeta);
     }
   }, [uid]);
 
@@ -487,17 +484,16 @@ export function FinovaProvider({ children }) {
   const updateSettings = useCallback(
     async (partial) => {
       const next = {
-        ...settings,
         ...partial,
         theme: partial.theme ?? (isDark ? 'dark' : 'light'),
         privacyMode: partial.privacyMode ?? isPrivacy,
       };
-      setRawSettings(next);
+      setRawSettings((prev) => ({ ...prev, ...next }));
       if (uid) {
-        await set(ref(db, `users/${uid}/settings`), next);
+        await update(ref(db, `users/${uid}/settings`), next);
       }
     },
-    [settings, uid, isDark, isPrivacy]
+    [uid, isDark, isPrivacy]
   );
 
   const getAccountBalance = useCallback(
