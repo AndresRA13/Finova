@@ -1,0 +1,446 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ==========================================================================
+   FINOVA — MODERN EXECUTIVE DESIGN SYSTEM (BLACK + WHITE + GRAY + EMERALD)
+   ========================================================================== */
+
+:root {
+  --bg-dark: #f2f3f5;
+  --bg-panel: #ffffff;
+  --bg-topbar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-sidebar: #000000;
+  --bg-kpi-gray: #d8dade;
+  --border-glass: #e2e5ea;
+  --border-control: #cfd5df;
+  --input-bg: #f8f9fb;
+  --hover-bg: #f1f3f7;
+
+  --accent-brand: #059669;
+  --accent-brand-hover: #047857;
+  --accent-brand-bright: #10b981;
+  --accent-brand-dim: rgba(5, 150, 105, 0.12);
+  --accent-brand-ring: rgba(5, 150, 105, 0.24);
+  --accent-deep: #064e3b;
+  --accent-deep-dim: rgba(6, 78, 59, 0.12);
+  --accent-teal: #0d9488;
+  --accent-teal-dim: rgba(13, 148, 136, 0.12);
+
+  --success: #059669;
+  --success-adaptive: #047857;
+  --success-dim: rgba(5, 150, 105, 0.12);
+  --alert: #dc2626;
+  --alert-adaptive: #b91c1c;
+  --alert-dim: rgba(220, 38, 38, 0.1);
+  --warning: #d97706;
+  --warning-dim: rgba(217, 119, 6, 0.12);
+  --brand-adaptive: #059669;
+  --deep-adaptive: #064e3b;
+
+  --text-main: #0a0a0a;
+  --text-muted: #525866;
+  --overlay-bg: rgba(9, 12, 20, 0.62);
+
+  --glass-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body.dark-theme {
+  --bg-dark: #090a0d;
+  --bg-panel: #13161e;
+  --bg-topbar: #0e1015;
+  --bg-card: #14171f;
+  --bg-sidebar: #000000;
+  --bg-kpi-gray: #1f2430;
+  --border-glass: rgba(255, 255, 255, 0.11);
+  --border-control: rgba(255, 255, 255, 0.16);
+  --input-bg: #1b202b;
+  --hover-bg: rgba(255, 255, 255, 0.06);
+
+  --success-adaptive: #34d399;
+  --alert-adaptive: #f87171;
+  --brand-adaptive: #34d399;
+  --deep-adaptive: #6ee7b7;
+
+  --text-main: #f9fafb;
+  --text-muted: #a1a7b3;
+  --overlay-bg: rgba(0, 0, 0, 0.78);
+  --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--accent-brand);
+    outline-offset: 2px;
+  }
+}
+
+/* Skip to content accessibility link */
+.skip-link {
+  position: fixed;
+  left: -9999px;
+  top: 12px;
+  z-index: 9999;
+  background: var(--accent-brand);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  box-shadow: 0 8px 24px var(--accent-brand-ring);
+}
+
+.skip-link:focus {
+  left: 16px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(107, 114, 128, 0.3);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-brand);
+}
+
+/* Core Finova Surface & Control Classes */
+.fn-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: 18px;
+  box-shadow: var(--glass-shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.fn-card:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+body.dark-theme .fn-card:hover {
+  border-color: rgba(16, 185, 129, 0.38);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+.fn-input,
+.fn-select {
+  background: var(--input-bg);
+  border: 1.5px solid var(--border-control);
+  color: var(--text-main);
+  padding: 10px 14px;
+  min-height: 42px;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  width: 100%;
+}
+
+.fn-select {
+  padding-right: 36px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.fn-input:hover:not(:read-only):not(:disabled),
+.fn-select:hover:not(:disabled) {
+  border-color: #9aa3b2;
+}
+
+body.dark-theme .fn-input:hover:not(:read-only):not(:disabled),
+body.dark-theme .fn-select:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.fn-input:focus,
+.fn-select:focus {
+  border-color: var(--accent-brand);
+  background: var(--bg-panel);
+  box-shadow: 0 0 0 3px var(--accent-brand-ring);
+}
+
+.fn-select option {
+  background-color: var(--bg-panel);
+  color: var(--text-main);
+}
+
+.fn-btn-primary {
+  background: var(--accent-brand);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px var(--accent-brand-ring);
+}
+
+.fn-btn-primary:hover:not(:disabled) {
+  background: var(--accent-brand-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px var(--accent-brand-ring);
+}
+
+.fn-btn-primary:disabled {
+  background: #d1d5db;
+  color: #4b5563;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+body.dark-theme .fn-btn-primary:disabled {
+  background: #27272a;
+  color: #9ca3af;
+}
+
+.fn-btn-secondary {
+  background: var(--bg-panel);
+  color: var(--text-main);
+  border: 1.5px solid var(--border-control);
+  border-radius: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.fn-btn-secondary:hover:not(:disabled) {
+  background: var(--hover-bg);
+  border-color: var(--text-muted);
+}
+
+.fn-tab-btn {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-glass);
+  color: var(--text-muted);
+  padding: 8px 16px;
+  min-height: 38px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.fn-tab-btn:hover {
+  border-color: var(--text-main);
+  color: var(--text-main);
+}
+
+.fn-tab-btn.active {
+  background: #0a0a0a;
+  border-color: #0a0a0a;
+  color: #ffffff;
+}
+
+body.dark-theme .fn-tab-btn.active {
+  background: var(--accent-brand);
+  border-color: var(--accent-brand);
+  color: #ffffff;
+}
+
+.fn-icon-btn {
+  background: var(--hover-bg);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.fn-icon-btn:hover,
+.fn-icon-btn.active {
+  background: var(--accent-brand);
+  color: #ffffff;
+  border-color: var(--accent-brand);
+  transform: translateY(-1px);
+}
+
+/* Privacy Mode (Ocultar Saldos) */
+body.privacy-active .fn-money {
+  filter: blur(7px);
+  user-select: none;
+  transition: filter 0.22s ease;
+}
+
+body.privacy-active .fn-money:hover {
+  filter: blur(0px);
+  cursor: pointer;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.22s ease;
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modalIn {
+  animation: modalSlideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pulseGlow {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulseGlow 2s infinite;
+  display: inline-block;
+}
+
+@keyframes fnAuraBreath {
+  0%, 100% { opacity: 0.35; transform: scale(0.95); }
+  50% { opacity: 0.65; transform: scale(1.06); }
+}
+
+@keyframes fnShimmerBar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+@keyframes fnBarRise {
+  0%, 100% { transform: scaleY(0.82); opacity: 0.85; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes fnShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+
+.fn-aura-breath {
+  animation: fnAuraBreath 3.2s ease-in-out infinite;
+}
+
+.fn-shimmer-bar {
+  animation: fnShimmerBar 1.7s ease-in-out infinite;
+}
+
+.fn-shake {
+  animation: fnShake 0.4s ease-in-out;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Prevent iOS auto-zoom on form controls on mobile */
+@media (max-width: 768px) {
+  input[type="text"],
+  input[type="password"],
+  input[type="email"],
+  input[type="number"],
+  input[type="date"],
+  input[type="month"],
+  input[type="url"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Print support for Reports */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0a0a0a !important;
+  }
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .fn-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
