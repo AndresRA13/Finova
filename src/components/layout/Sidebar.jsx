@@ -37,7 +37,7 @@ const NAV_GROUPS = [
 ];
 
 export default function Sidebar({ isOpen, onClose }) {
-  const { user, avatarIcon } = useAuth();
+  const { user, avatarIcon, effectivePhotoURL } = useAuth();
   const { loans, debts } = useFinova();
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef(null);
@@ -189,7 +189,7 @@ export default function Sidebar({ isOpen, onClose }) {
               <div className="relative shrink-0">
                 <UserAvatar
                   name={displayName}
-                  photoURL={user?.photoURL}
+                  photoURL={effectivePhotoURL}
                   avatarIcon={avatarIcon}
                   sizeClass="w-10 h-10"
                   textClass="text-xs"

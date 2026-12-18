@@ -160,15 +160,15 @@ export default function SavingsView() {
 
       {/* 4 KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div className="fn-card p-5 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-pink-500/14 text-pink-500 flex items-center justify-center text-xl shrink-0">
+        <div className="fn-card p-5 xl:p-4 2xl:p-5 flex items-center gap-4 xl:gap-3">
+          <div className="w-12 h-12 xl:w-10 xl:h-10 rounded-2xl bg-pink-500/14 text-pink-500 flex items-center justify-center text-xl xl:text-base shrink-0">
             <i className="fa-solid fa-piggy-bank" aria-hidden="true" />
           </div>
-          <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--text-muted)' }}>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs xl:text-[11px] font-bold uppercase tracking-wider m-0" style={{ color: 'var(--text-muted)' }}>
               Total Ahorrado
             </p>
-            <h3 className="text-2xl font-extrabold m-0 mt-0.5 truncate fn-money">
+            <h3 className="text-2xl xl:text-[17px] 2xl:text-[20px] font-extrabold m-0 mt-0.5 tabular-nums leading-tight whitespace-nowrap fn-money">
               {formatCurrency(metrics.totalSaved)}
             </h3>
             <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>

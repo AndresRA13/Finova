@@ -308,15 +308,15 @@ export default function ReportsView() {
 
       {/* 4 KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div className="fn-card p-5 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl shrink-0">
+        <div className="fn-card p-5 xl:p-4 2xl:p-5 flex items-center gap-4 xl:gap-3">
+          <div className="w-12 h-12 xl:w-10 xl:h-10 rounded-2xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl xl:text-base shrink-0">
             <i className="fa-solid fa-arrow-trend-up" aria-hidden="true" />
           </div>
-          <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--text-muted)' }}>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs xl:text-[11px] font-bold uppercase tracking-wider m-0" style={{ color: 'var(--text-muted)' }}>
               Ingresos del Periodo
             </p>
-            <h3 className="text-2xl font-extrabold m-0 mt-0.5 text-emerald-600 dark:text-emerald-400 truncate fn-money">
+            <h3 className="text-2xl xl:text-[17px] 2xl:text-[20px] font-extrabold m-0 mt-0.5 text-emerald-600 dark:text-emerald-400 tabular-nums leading-tight whitespace-nowrap fn-money">
               {formatCurrency(reportData.periodIncome)}
             </h3>
             <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
@@ -325,15 +325,15 @@ export default function ReportsView() {
           </div>
         </div>
 
-        <div className="fn-card p-5 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-rose-500/14 text-rose-500 flex items-center justify-center text-xl shrink-0">
+        <div className="fn-card p-5 xl:p-4 2xl:p-5 flex items-center gap-4 xl:gap-3">
+          <div className="w-12 h-12 xl:w-10 xl:h-10 rounded-2xl bg-rose-500/14 text-rose-500 flex items-center justify-center text-xl xl:text-base shrink-0">
             <i className="fa-solid fa-arrow-trend-down" aria-hidden="true" />
           </div>
-          <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--text-muted)' }}>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs xl:text-[11px] font-bold uppercase tracking-wider m-0" style={{ color: 'var(--text-muted)' }}>
               Gastos del Periodo
             </p>
-            <h3 className="text-2xl font-extrabold m-0 mt-0.5 text-rose-600 dark:text-rose-400 truncate fn-money">
+            <h3 className="text-2xl xl:text-[17px] 2xl:text-[20px] font-extrabold m-0 mt-0.5 text-rose-600 dark:text-rose-400 tabular-nums leading-tight whitespace-nowrap fn-money">
               {formatCurrency(reportData.periodExpenses)}
             </h3>
             <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
@@ -342,15 +342,15 @@ export default function ReportsView() {
           </div>
         </div>
 
-        <div className="fn-card p-5 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-teal-500/12 text-teal-600 dark:text-teal-400 flex items-center justify-center text-xl shrink-0">
+        <div className="fn-card p-5 xl:p-4 2xl:p-5 flex items-center gap-4 xl:gap-3">
+          <div className="w-12 h-12 xl:w-10 xl:h-10 rounded-2xl bg-teal-500/12 text-teal-600 dark:text-teal-400 flex items-center justify-center text-xl xl:text-base shrink-0">
             <i className="fa-solid fa-vault" aria-hidden="true" />
           </div>
-          <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--text-muted)' }}>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs xl:text-[11px] font-bold uppercase tracking-wider m-0" style={{ color: 'var(--text-muted)' }}>
               Ahorro Neto
             </p>
-            <h3 className="text-2xl font-extrabold m-0 mt-0.5 truncate fn-money">
+            <h3 className="text-2xl xl:text-[17px] 2xl:text-[20px] font-extrabold m-0 mt-0.5 tabular-nums leading-tight whitespace-nowrap fn-money">
               {formatCurrency(reportData.netSavings)}
             </h3>
             <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>

@@ -13,9 +13,9 @@ export default function ProfileDropdown({
   placement = 'bottom-right',
 }) {
   const navigate = useNavigate();
-  const { user, avatarIcon, logout } = useAuth();
+  const { user, avatarIcon, effectivePhotoURL, logout } = useAuth();
   const { isDark, toggleTheme, isPrivacy, togglePrivacy } = useTheme();
-  const { pinEnabled, lockApp, updateSettings } = useFinova();
+  const { lockEnabled, biometricEnabled, lockApp, updateSettings } = useFinova();
   const { confirm } = useConfirm();
   const [closingSession, setClosingSession] = useState(false);
   const menuRef = useRef(null);
@@ -107,7 +107,7 @@ export default function ProfileDropdown({
         <div className="relative shrink-0">
           <UserAvatar
             name={displayName}
-            photoURL={user?.photoURL}
+            photoURL={effectivePhotoURL}
             avatarIcon={avatarIcon}
             sizeClass="w-9 h-9"
             textClass="text-xs"
@@ -219,7 +219,7 @@ export default function ProfileDropdown({
           </span>
         </button>
 
-        {pinEnabled && (
+        {lockEnabled && (
           <button
             type="button"
             role="menuitem"
@@ -232,11 +232,11 @@ export default function ProfileDropdown({
           >
             <span className="flex items-center gap-2.5">
               <i
-                className="fa-solid fa-lock w-4 text-center"
+                className={`fa-solid ${biometricEnabled ? 'fa-fingerprint' : 'fa-lock'} w-4 text-center`}
                 style={{ color: 'var(--brand-adaptive)' }}
                 aria-hidden="true"
               />
-              Bloquear con PIN
+              {biometricEnabled ? 'Bloquear con Huella' : 'Bloquear con PIN'}
             </span>
           </button>
         )}

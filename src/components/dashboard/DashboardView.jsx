@@ -304,21 +304,21 @@ export default function DashboardView() {
       {/* 4 Primary KPI Hero Cards (matching layout: 2 neutral gray cards + 2 vibrant emerald/forest cards) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-[18px]">
         <div
-          className="rounded-[18px] p-5 sm:p-6 flex justify-between items-start border transition-transform hover:-translate-y-0.5 shadow-xs"
+          className="rounded-[18px] p-5 sm:p-6 xl:p-4 2xl:p-5 flex justify-between items-start gap-2 border transition-transform hover:-translate-y-0.5 shadow-xs"
           style={{
             background: isDark ? '#1f2430' : 'var(--bg-kpi-gray)',
             borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.04)',
           }}
         >
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <span
-              className="text-[13px] font-bold block mb-2.5"
+              className="text-[13px] xl:text-xs font-bold block mb-2.5 xl:mb-2"
               style={{ color: isDark ? '#ffffff' : '#1f2937' }}
             >
               Saldo Total
             </span>
             <h3
-              className="text-2xl sm:text-[28px] font-extrabold leading-tight mb-1.5 tracking-tight truncate fn-money"
+              className="text-2xl sm:text-[28px] xl:text-[19px] 2xl:text-[22px] font-extrabold leading-tight mb-1.5 tracking-tight tabular-nums whitespace-nowrap fn-money"
               style={{ color: isDark ? '#ffffff' : '#0a0a0a' }}
             >
               {formatCurrency(stats.balance)}
@@ -331,7 +331,7 @@ export default function DashboardView() {
             </span>
           </div>
           <div
-            className="w-11 h-11 rounded-xl flex items-center justify-center text-lg shrink-0"
+            className="w-11 h-11 xl:w-9 xl:h-9 2xl:w-10 2xl:h-10 rounded-xl flex items-center justify-center text-lg xl:text-sm shrink-0"
             style={{
               background: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(10,10,10,0.08)',
               color: isDark ? '#ffffff' : '#0a0a0a',
@@ -343,21 +343,21 @@ export default function DashboardView() {
         </div>
 
         <div
-          className="rounded-[18px] p-5 sm:p-6 flex justify-between items-start border transition-transform hover:-translate-y-0.5 shadow-xs"
+          className="rounded-[18px] p-5 sm:p-6 xl:p-4 2xl:p-5 flex justify-between items-start gap-2 border transition-transform hover:-translate-y-0.5 shadow-xs"
           style={{
             background: isDark ? '#1f2430' : 'var(--bg-kpi-gray)',
             borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.04)',
           }}
         >
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <span
-              className="text-[13px] font-bold block mb-2.5"
+              className="text-[13px] xl:text-xs font-bold block mb-2.5 xl:mb-2"
               style={{ color: isDark ? '#ffffff' : '#1f2937' }}
             >
               Gastos Totales
             </span>
             <h3
-              className="text-2xl sm:text-[28px] font-extrabold leading-tight mb-1.5 tracking-tight truncate fn-money"
+              className="text-2xl sm:text-[28px] xl:text-[19px] 2xl:text-[22px] font-extrabold leading-tight mb-1.5 tracking-tight tabular-nums whitespace-nowrap fn-money"
               style={{ color: isDark ? '#ffffff' : '#0a0a0a' }}
             >
               {formatCurrency(stats.expenses)}
@@ -370,7 +370,7 @@ export default function DashboardView() {
             </span>
           </div>
           <div
-            className="w-11 h-11 rounded-xl flex items-center justify-center text-lg shrink-0"
+            className="w-11 h-11 xl:w-9 xl:h-9 2xl:w-10 2xl:h-10 rounded-xl flex items-center justify-center text-lg xl:text-sm shrink-0"
             style={{
               background: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(10,10,10,0.08)',
               color: isDark ? '#ffffff' : '#0a0a0a',
@@ -381,12 +381,12 @@ export default function DashboardView() {
           </div>
         </div>
 
-        <div className="rounded-[18px] p-5 sm:p-6 flex justify-between items-start bg-[#059669] border border-[#059669] text-white transition-transform hover:-translate-y-0.5 shadow-xs">
-          <div className="min-w-0">
-            <span className="text-[13px] font-bold block mb-2.5 text-white">
+        <div className="rounded-[18px] p-5 sm:p-6 xl:p-4 2xl:p-5 flex justify-between items-start gap-2 bg-[#059669] border border-[#059669] text-white transition-transform hover:-translate-y-0.5 shadow-xs">
+          <div className="min-w-0 flex-1">
+            <span className="text-[13px] xl:text-xs font-bold block mb-2.5 xl:mb-2 text-white">
               Ingresos Totales
             </span>
-            <h3 className="text-2xl sm:text-[28px] font-extrabold leading-tight mb-1.5 tracking-tight text-white! truncate fn-money">
+            <h3 className="text-2xl sm:text-[28px] xl:text-[19px] 2xl:text-[22px] font-extrabold leading-tight mb-1.5 tracking-tight text-white! tabular-nums whitespace-nowrap fn-money">
               {formatCurrency(stats.income)}
             </h3>
             <span className="text-[11px] font-semibold inline-flex items-center gap-1.5 text-white/95">
@@ -394,19 +394,19 @@ export default function DashboardView() {
             </span>
           </div>
           <div
-            className="w-11 h-11 rounded-xl flex items-center justify-center text-lg shrink-0 bg-white/18 text-white"
+            className="w-11 h-11 xl:w-9 xl:h-9 2xl:w-10 2xl:h-10 rounded-xl flex items-center justify-center text-lg xl:text-sm shrink-0 bg-white/18 text-white"
             aria-hidden="true"
           >
             <i className="fa-solid fa-arrow-trend-up" />
           </div>
         </div>
 
-        <div className="rounded-[18px] p-5 sm:p-6 flex justify-between items-start bg-[#064e3b] border border-[#064e3b] text-white transition-transform hover:-translate-y-0.5 shadow-xs">
-          <div className="min-w-0">
-            <span className="text-[13px] font-bold block mb-2.5 text-white">
+        <div className="rounded-[18px] p-5 sm:p-6 xl:p-4 2xl:p-5 flex justify-between items-start gap-2 bg-[#064e3b] border border-[#064e3b] text-white transition-transform hover:-translate-y-0.5 shadow-xs">
+          <div className="min-w-0 flex-1">
+            <span className="text-[13px] xl:text-xs font-bold block mb-2.5 xl:mb-2 text-white">
               Tasa de Ahorro
             </span>
-            <h3 className="text-2xl sm:text-[28px] font-extrabold leading-tight mb-1.5 tracking-tight text-white!">
+            <h3 className="text-2xl sm:text-[28px] xl:text-[19px] 2xl:text-[22px] font-extrabold leading-tight mb-1.5 tracking-tight text-white! tabular-nums whitespace-nowrap">
               {stats.savingsRate}%
             </h3>
             <span className="text-[11px] font-semibold inline-flex items-center gap-1.5 text-white/95">
@@ -414,7 +414,7 @@ export default function DashboardView() {
             </span>
           </div>
           <div
-            className="w-11 h-11 rounded-xl flex items-center justify-center text-lg shrink-0 bg-white/16 text-white"
+            className="w-11 h-11 xl:w-9 xl:h-9 2xl:w-10 2xl:h-10 rounded-xl flex items-center justify-center text-lg xl:text-sm shrink-0 bg-white/16 text-white"
             aria-hidden="true"
           >
             <i className="fa-solid fa-piggy-bank" />
@@ -427,19 +427,19 @@ export default function DashboardView() {
         <button
           type="button"
           onClick={() => navigate('/savings')}
-          className="fn-card px-4 py-3.5 sm:px-5 sm:py-4 flex items-center gap-3 text-left cursor-pointer"
+          className="fn-card px-4 py-3.5 sm:px-5 sm:py-4 xl:px-4 flex items-center gap-3 xl:gap-2.5 text-left cursor-pointer"
         >
           <div
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-base shrink-0 bg-pink-500/12 text-pink-500"
+            className="w-10 h-10 xl:w-9 xl:h-9 rounded-xl flex items-center justify-center text-base xl:text-sm shrink-0 bg-pink-500/12 text-pink-500"
             aria-hidden="true"
           >
             <i className="fa-solid fa-piggy-bank" />
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-0.5 truncate" style={{ color: 'var(--text-muted)' }}>
               Total en Metas
             </p>
-            <h4 className="text-base sm:text-lg font-extrabold m-0 truncate fn-money">
+            <h4 className="text-base sm:text-lg xl:text-[15px] 2xl:text-[17px] font-extrabold m-0 tabular-nums leading-tight whitespace-nowrap fn-money">
               {formatCurrency(stats.totalSavings)}
             </h4>
           </div>
@@ -448,19 +448,19 @@ export default function DashboardView() {
         <button
           type="button"
           onClick={() => navigate('/loans')}
-          className="fn-card px-4 py-3.5 sm:px-5 sm:py-4 flex items-center gap-3 text-left cursor-pointer"
+          className="fn-card px-4 py-3.5 sm:px-5 sm:py-4 xl:px-4 flex items-center gap-3 xl:gap-2.5 text-left cursor-pointer"
         >
           <div
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-base shrink-0 bg-emerald-500/12 text-emerald-600 dark:text-emerald-400"
+            className="w-10 h-10 xl:w-9 xl:h-9 rounded-xl flex items-center justify-center text-base xl:text-sm shrink-0 bg-emerald-500/12 text-emerald-600 dark:text-emerald-400"
             aria-hidden="true"
           >
             <i className="fa-solid fa-file-invoice-dollar" />
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-0.5 truncate" style={{ color: 'var(--text-muted)' }}>
               Préstamos x Cobrar
             </p>
-            <h4 className="text-base sm:text-lg font-extrabold m-0 truncate fn-money">
+            <h4 className="text-base sm:text-lg xl:text-[15px] 2xl:text-[17px] font-extrabold m-0 tabular-nums leading-tight whitespace-nowrap fn-money">
               {formatCurrency(stats.totalLoansPending)}
             </h4>
           </div>
@@ -469,19 +469,19 @@ export default function DashboardView() {
         <button
           type="button"
           onClick={() => navigate('/debts')}
-          className="fn-card px-4 py-3.5 sm:px-5 sm:py-4 flex items-center gap-3 text-left cursor-pointer"
+          className="fn-card px-4 py-3.5 sm:px-5 sm:py-4 xl:px-4 flex items-center gap-3 xl:gap-2.5 text-left cursor-pointer"
         >
           <div
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-base shrink-0 bg-rose-500/12 text-rose-500"
+            className="w-10 h-10 xl:w-9 xl:h-9 rounded-xl flex items-center justify-center text-base xl:text-sm shrink-0 bg-rose-500/12 text-rose-500"
             aria-hidden="true"
           >
             <i className="fa-solid fa-hand-holding-dollar" />
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-0.5 truncate" style={{ color: 'var(--text-muted)' }}>
               Deudas x Pagar
             </p>
-            <h4 className="text-base sm:text-lg font-extrabold m-0 truncate fn-money">
+            <h4 className="text-base sm:text-lg xl:text-[15px] 2xl:text-[17px] font-extrabold m-0 tabular-nums leading-tight whitespace-nowrap fn-money">
               {formatCurrency(stats.totalDebtsPayable)}
             </h4>
           </div>
@@ -490,19 +490,19 @@ export default function DashboardView() {
         <button
           type="button"
           onClick={() => navigate('/accounts')}
-          className="fn-card px-4 py-3.5 sm:px-5 sm:py-4 flex items-center gap-3 text-left cursor-pointer"
+          className="fn-card px-4 py-3.5 sm:px-5 sm:py-4 xl:px-4 flex items-center gap-3 xl:gap-2.5 text-left cursor-pointer"
         >
           <div
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-base shrink-0 bg-[#0a0a0a] text-white"
+            className="w-10 h-10 xl:w-9 xl:h-9 rounded-xl flex items-center justify-center text-base xl:text-sm shrink-0 bg-[#0a0a0a] text-white"
             aria-hidden="true"
           >
             <i className="fa-solid fa-layer-group" />
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-0.5 truncate" style={{ color: 'var(--text-muted)' }}>
               Fondos Activos
             </p>
-            <h4 className="text-base sm:text-lg font-extrabold m-0 truncate">
+            <h4 className="text-base sm:text-lg xl:text-[15px] 2xl:text-[17px] font-extrabold m-0 leading-tight whitespace-nowrap">
               {accounts.length} {accounts.length === 1 ? 'cuenta' : 'cuentas'} · {loans.length + debts.length} reg.
             </h4>
           </div>

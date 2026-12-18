@@ -4,7 +4,7 @@ import { useFinova } from '../../context/FinovaContext';
 import { useConfirm } from '../../context/ConfirmContext';
 
 function PinSetupContent({ isChange, onClose }) {
-  const { setupPin } = useFinova();
+  const { setupPin, biometricEnabled } = useFinova();
   const { showAlert } = useConfirm();
 
   const [step, setStep] = useState(1);
@@ -40,7 +40,9 @@ function PinSetupContent({ isChange, onClose }) {
                 onClose();
                 await showAlert({
                   title: '¡PIN Configurado!',
-                  text: 'Tu aplicación ahora está protegida con PIN de seguridad.',
+                  text: biometricEnabled
+                    ? 'Tu aplicación ahora se desbloqueará únicamente con tu código PIN. La huella digital anterior fue desactivada.'
+                    : 'Tu aplicación ahora está protegida con PIN de seguridad.',
                   icon: 'success',
                   confirmText: 'Entendido',
                 });
@@ -60,7 +62,7 @@ function PinSetupContent({ isChange, onClose }) {
         });
       }
     },
-    [step, firstPin, shaking, setupPin, onClose, showAlert]
+    [step, firstPin, shaking, setupPin, biometricEnabled, onClose, showAlert]
   );
 
   useEffect(() => {
@@ -87,6 +89,14 @@ function PinSetupContent({ isChange, onClose }) {
       />
 
       <div className="p-6 text-center">
+        {biometricEnabled && !isChange && (
+          <div className="mb-4 rounded-xl p-2.5 border text-[11px] font-medium flex items-start gap-2 text-left bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300">
+            <i className="fa-solid fa-circle-info mt-0.5 shrink-0" aria-hidden="true" />
+            <span>
+              Al guardar este PIN, se desactivará el desbloqueo por huella digital y solo se pedirá el código.
+            </span>
+          </div>
+        )}
         <p className="text-sm font-semibold mb-5" style={{ color: 'var(--text-muted)' }}>
           {instruction}
         </p>

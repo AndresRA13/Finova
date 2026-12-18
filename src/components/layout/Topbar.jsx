@@ -24,8 +24,8 @@ export default function Topbar({ onOpenMobileMenu, isMobileMenuOpen }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { isDark, toggleTheme, isPrivacy, togglePrivacy } = useTheme();
-  const { financialAlerts, pinEnabled, lockApp, openQuickModal, updateSettings } = useFinova();
-  const { user, avatarIcon } = useAuth();
+  const { financialAlerts, lockEnabled, biometricEnabled, lockApp, openQuickModal, updateSettings } = useFinova();
+  const { user, avatarIcon, effectivePhotoURL } = useAuth();
 
   const [notifOpen, setNotifOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -135,15 +135,15 @@ export default function Topbar({ onOpenMobileMenu, isMobileMenuOpen }) {
             <i className={`fa-solid ${isDark ? 'fa-sun' : 'fa-moon'}`} aria-hidden="true" />
           </button>
 
-          {pinEnabled && (
+          {lockEnabled && (
             <button
               type="button"
               onClick={lockApp}
-              aria-label="Bloquear aplicación con PIN"
-              title="Bloquear aplicación (PIN)"
+              aria-label={biometricEnabled ? 'Bloquear aplicación con Huella' : 'Bloquear aplicación con PIN'}
+              title={biometricEnabled ? 'Bloquear aplicación (Huella)' : 'Bloquear aplicación (PIN)'}
               className="fn-icon-btn"
             >
-              <i className="fa-solid fa-lock" aria-hidden="true" />
+              <i className={`fa-solid ${biometricEnabled ? 'fa-fingerprint' : 'fa-lock'}`} aria-hidden="true" />
             </button>
           )}
 
@@ -261,7 +261,7 @@ export default function Topbar({ onOpenMobileMenu, isMobileMenuOpen }) {
             >
               <UserAvatar
                 name={displayName}
-                photoURL={user?.photoURL}
+                photoURL={effectivePhotoURL}
                 avatarIcon={avatarIcon}
                 sizeClass="w-[40px] h-[40px]"
                 textClass="text-xs"

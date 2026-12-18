@@ -124,15 +124,15 @@ export default function AccountsView() {
 
       {/* 3 KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="fn-card p-5 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl shrink-0">
+        <div className="fn-card p-5 lg:p-4 2xl:p-5 flex items-center gap-4 lg:gap-3">
+          <div className="w-12 h-12 lg:w-10 lg:h-10 rounded-2xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl lg:text-base shrink-0">
             <i className="fa-solid fa-building-columns" aria-hidden="true" />
           </div>
-          <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--text-muted)' }}>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs lg:text-[11px] font-bold uppercase tracking-wider m-0" style={{ color: 'var(--text-muted)' }}>
               Saldo Total Fondos
             </p>
-            <h3 className="text-2xl font-extrabold m-0 mt-0.5 truncate fn-money">
+            <h3 className="text-2xl lg:text-[19px] 2xl:text-[22px] font-extrabold m-0 mt-0.5 tabular-nums leading-tight whitespace-nowrap fn-money">
               {formatCurrency(totalBalance)}
             </h3>
             <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>

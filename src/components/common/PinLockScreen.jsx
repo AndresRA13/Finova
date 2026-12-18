@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useFinova } from '../../context/FinovaContext';
 import { useAuth } from '../../context/AuthContext';
@@ -129,33 +129,174 @@ function PinLockOverlay({ pinCode, onUnlock, onForgot }) {
   );
 }
 
+function BiometricLockOverlay({ onVerify, onUnlock, onForgot }) {
+  const [verifying, setVerifying] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [shaking, setShaking] = useState(false);
+  const inFlightRef = useRef(false);
+
+  const triggerVerify = useCallback(async () => {
+    if (inFlightRef.current) return;
+    inFlightRef.current = true;
+    setVerifying(true);
+    setErrorMsg('');
+
+    const res = await onVerify();
+    inFlightRef.current = false;
+    setVerifying(false);
+
+    if (res.success) {
+      onUnlock();
+      return;
+    }
+
+    setErrorMsg(res.error || 'No se pudo verificar tu huella digital.');
+    if (!res.cancelled) {
+      setShaking(true);
+      setTimeout(() => setShaking(false), 480);
+    }
+  }, [onVerify, onUnlock]);
+
+  // Attempt one automatic prompt when the lock screen appears; fallback cleanly to tap if OS blocks auto prompt
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      triggerVerify();
+    }, 240);
+    return () => clearTimeout(timer);
+  }, [triggerVerify]);
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[9500] flex items-center justify-center p-4 bg-[#050807]/95 backdrop-blur-xl text-white"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Pantalla de bloqueo por huella digital"
+    >
+      <div className="w-full max-w-[360px] rounded-[28px] bg-[#101413] border border-white/12 p-6 sm:p-8 shadow-2xl text-center">
+        <div className="flex flex-col items-center mb-6">
+          <FinovaLogo size={64} className="mb-3" />
+          <h2 className="text-xl font-extrabold text-white! m-0">Finova Protegido</h2>
+          <p className="text-xs text-zinc-400 mt-1 m-0">
+            Desbloquea con la huella digital de tu dispositivo
+          </p>
+        </div>
+
+        <div className="flex flex-col items-center my-6">
+          <button
+            type="button"
+            onClick={triggerVerify}
+            disabled={verifying}
+            aria-label="Verificar con huella digital"
+            className={`relative w-28 h-28 rounded-full flex items-center justify-center border transition-all cursor-pointer active:scale-95 ${
+              shaking ? 'fn-shake' : ''
+            } ${
+              verifying
+                ? 'bg-emerald-500/20 border-emerald-400 shadow-[0_0_32px_rgba(16,185,129,0.45)]'
+                : 'bg-emerald-500/10 hover:bg-emerald-500/20 border-emerald-500/40 shadow-[0_0_24px_rgba(16,185,129,0.22)]'
+            }`}
+          >
+            {verifying && (
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full border-2 border-emerald-400/50 fn-pulse-ring"
+              />
+            )}
+            <i
+              className={`fa-solid fa-fingerprint text-5xl transition-transform ${
+                verifying ? 'text-emerald-300 scale-110' : 'text-emerald-400'
+              }`}
+              aria-hidden="true"
+            />
+          </button>
+
+          <p
+            aria-live="polite"
+            className={`text-xs font-medium mt-4 mb-0 min-h-[32px] flex items-center justify-center px-2 ${
+              errorMsg ? 'text-amber-300' : 'text-zinc-400'
+            }`}
+          >
+            {verifying
+              ? 'Esperando verificación del sensor biométrico...'
+              : errorMsg || 'Toca el sensor para verificar tu identidad'}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={triggerVerify}
+          disabled={verifying}
+          className="fn-btn-primary w-full py-3 text-sm mb-4 inline-flex items-center justify-center gap-2"
+        >
+          <i className="fa-solid fa-fingerprint" aria-hidden="true" />
+          {verifying ? 'Verificando...' : 'Desbloquear con Huella'}
+        </button>
+
+        <button
+          type="button"
+          onClick={onForgot}
+          className="text-xs font-semibold text-zinc-400 hover:text-emerald-400 transition-colors cursor-pointer bg-transparent border-none p-2 inline-flex items-center gap-2"
+        >
+          <i className="fa-solid fa-right-from-bracket" aria-hidden="true" />
+          ¿Problemas con tu huella? Cerrar Sesión
+        </button>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
 export default function PinLockScreen() {
-  const { isAppLocked, pinCode, unlockApp } = useFinova();
+  const {
+    isAppLocked,
+    lockMethod,
+    pinCode,
+    biometricCredId,
+    unlockApp,
+    verifyBiometricUnlock,
+    disableSecurityLock,
+  } = useFinova();
   const { logout } = useAuth();
   const { confirm } = useConfirm();
 
-  const handleForgotPin = async () => {
+  const handleForgotLock = async () => {
+    const isBio = lockMethod === 'biometric';
     const ok = await confirm({
-      title: '¿Olvidaste tu PIN?',
-      text: 'Por seguridad, debes cerrar la sesión actual para ingresar nuevamente con tu cuenta de Firebase.',
+      title: isBio ? '¿Problemas para desbloquear?' : '¿Olvidaste tu PIN?',
+      text: 'Por seguridad, debes cerrar sesión e ingresar nuevamente con tu cuenta de Firebase para restablecer el acceso.',
       icon: 'warning',
       confirmText: 'Cerrar Sesión',
       cancelText: 'Cancelar',
       danger: true,
     });
     if (ok) {
+      await disableSecurityLock();
       await logout();
     }
   };
 
   if (!isAppLocked) return null;
 
-  return (
-    <PinLockOverlay
-      key={pinCode || 'locked'}
-      pinCode={pinCode}
-      onUnlock={unlockApp}
-      onForgot={handleForgotPin}
-    />
-  );
+  if (lockMethod === 'biometric' && biometricCredId) {
+    return (
+      <BiometricLockOverlay
+        key={`bio-${biometricCredId}`}
+        onVerify={verifyBiometricUnlock}
+        onUnlock={unlockApp}
+        onForgot={handleForgotLock}
+      />
+    );
+  }
+
+  if (lockMethod === 'pin' && pinCode) {
+    return (
+      <PinLockOverlay
+        key={`pin-${pinCode}`}
+        pinCode={pinCode}
+        onUnlock={unlockApp}
+        onForgot={handleForgotLock}
+      />
+    );
+  }
+
+  return null;
 }
