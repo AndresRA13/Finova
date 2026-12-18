@@ -13,8 +13,6 @@ export function ThemeProvider({ children }) {
     return saved === 'true';
   });
 
-  const [deferredPrompt, setDeferredPrompt] = useState(null);
-
   useEffect(() => {
     document.body.classList.toggle('dark-theme', isDark);
     localStorage.setItem('finova_theme', isDark ? 'dark' : 'light');
@@ -24,23 +22,6 @@ export function ThemeProvider({ children }) {
     document.body.classList.toggle('privacy-active', isPrivacy);
     localStorage.setItem('finova_privacy', isPrivacy ? 'true' : 'false');
   }, [isPrivacy]);
-
-  useEffect(() => {
-    const handleBeforeInstall = (e) => {
-      e.preventDefault();
-      setDeferredPrompt(e);
-    };
-    const handleAppInstalled = () => {
-      setDeferredPrompt(null);
-    };
-
-    window.addEventListener('beforeinstallprompt', handleBeforeInstall);
-    window.addEventListener('appinstalled', handleAppInstalled);
-    return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
-      window.removeEventListener('appinstalled', handleAppInstalled);
-    };
-  }, []);
 
   const toggleTheme = useCallback(() => {
     setIsDark((prev) => !prev);
@@ -58,16 +39,6 @@ export function ThemeProvider({ children }) {
     setIsPrivacy(Boolean(val));
   }, []);
 
-  const triggerInstallPWA = useCallback(async () => {
-    if (!deferredPrompt) return { supported: false, outcome: null };
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === 'accepted') {
-      setDeferredPrompt(null);
-    }
-    return { supported: true, outcome };
-  }, [deferredPrompt]);
-
   return (
     <ThemeContext.Provider
       value={{
@@ -77,8 +48,6 @@ export function ThemeProvider({ children }) {
         isPrivacy,
         togglePrivacy,
         setPrivacyMode,
-        canInstallPWA: Boolean(deferredPrompt),
-        triggerInstallPWA,
       }}
     >
       {children}
@@ -92,4 +61,3 @@ export function useTheme() {
   if (!ctx) throw new Error('useTheme must be used within a ThemeProvider');
   return ctx;
 }
-

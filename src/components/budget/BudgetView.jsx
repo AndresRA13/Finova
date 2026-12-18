@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import AccessibleModal from '../common/AccessibleModal';
+import AccessibleModal, { ModalHeader } from '../common/AccessibleModal';
 import { useFinova } from '../../context/FinovaContext';
 import { useConfirm } from '../../context/ConfirmContext';
 import { useToast } from '../../context/ToastContext';
@@ -372,69 +372,120 @@ export default function BudgetView() {
         open={Boolean(detailBudget)}
         onClose={() => setDetailBudget(null)}
         titleId="budget-detail-title"
-        maxWidth="max-w-[440px]"
+        maxWidth="max-w-[460px]"
       >
         {detailBudget && (
           <>
-            <div
-              className="px-5 py-4 border-b flex items-center justify-between"
-              style={{ borderColor: 'var(--border-glass)' }}
-            >
-              <h3 id="budget-detail-title" className="text-base font-extrabold m-0">
-                Detalles de Presupuesto
-              </h3>
-              <button
-                type="button"
-                onClick={() => setDetailBudget(null)}
-                aria-label="Cerrar"
-                className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--hover-bg)] cursor-pointer text-lg"
-                style={{ color: 'var(--text-muted)' }}
+            <ModalHeader
+              titleId="budget-detail-title"
+              title="Detalles de Presupuesto"
+              subtitle={formatMonthLabel(detailBudget.budget.month)}
+              icon="fa-solid fa-chart-pie"
+              iconGradient={
+                detailBudget.pct > 90
+                  ? 'linear-gradient(135deg, #f43f5e, #e11d48)'
+                  : detailBudget.pct > 75
+                  ? 'linear-gradient(135deg, #f97316, #ea580c)'
+                  : 'linear-gradient(135deg, #10b981, #059669)'
+              }
+              onClose={() => setDetailBudget(null)}
+            />
+            <div className="p-5 sm:p-6 space-y-4 text-sm">
+              {/* Hero Summary Box */}
+              <div
+                className="rounded-2xl p-4 border"
+                style={{
+                  backgroundColor: 'var(--input-bg)',
+                  borderColor: 'var(--border-control)',
+                }}
               >
-                &times;
-              </button>
-            </div>
-            <div className="p-5 space-y-3 text-sm">
-              <div className="flex justify-between py-1.5 border-b" style={{ borderColor: 'var(--border-glass)' }}>
-                <strong style={{ color: 'var(--text-muted)' }}>Categoría:</strong>
-                <span className="font-bold">{formatCategory(detailBudget.budget.category)}</span>
-              </div>
-              <div className="flex justify-between py-1.5 border-b" style={{ borderColor: 'var(--border-glass)' }}>
-                <strong style={{ color: 'var(--text-muted)' }}>Monto Total:</strong>
-                <span className="font-bold fn-money">{formatCurrency(detailBudget.budget.amount)}</span>
-              </div>
-              <div className="flex justify-between py-1.5 border-b" style={{ borderColor: 'var(--border-glass)' }}>
-                <strong style={{ color: 'var(--text-muted)' }}>Gastado:</strong>
-                <span className="font-bold fn-money">{formatCurrency(detailBudget.spent)}</span>
-              </div>
-              <div className="flex justify-between py-1.5 border-b" style={{ borderColor: 'var(--border-glass)' }}>
-                <strong style={{ color: 'var(--text-muted)' }}>Restante:</strong>
-                <span className="font-bold fn-money">{formatCurrency(detailBudget.rem)}</span>
-              </div>
-              <div className="flex justify-between py-1.5 border-b" style={{ borderColor: 'var(--border-glass)' }}>
-                <strong style={{ color: 'var(--text-muted)' }}>Mes:</strong>
-                <span className="font-bold">{formatMonthLabel(detailBudget.budget.month)}</span>
-              </div>
-              <div className="pt-1">
-                <div className="flex justify-between text-xs font-bold mb-1">
-                  <span>Progreso</span>
-                  <span>{Math.round(detailBudget.pct)}%</span>
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <div>
+                    <span
+                      className="text-[11px] font-bold uppercase tracking-wider block"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      Categoría
+                    </span>
+                    <span className="text-base font-extrabold">
+                      {formatCategory(detailBudget.budget.category)}
+                    </span>
+                  </div>
+                  <div className="text-right">
+                    <span
+                      className="text-[11px] font-bold uppercase tracking-wider block"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      Disponible
+                    </span>
+                    <span
+                      className={`text-lg font-extrabold fn-money ${
+                        detailBudget.rem < 0 ? 'text-rose-500' : 'text-emerald-500'
+                      }`}
+                    >
+                      {formatCurrency(detailBudget.rem)}
+                    </span>
+                  </div>
                 </div>
-                <div className="w-full h-2.5 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--input-bg)' }}>
+
+                <div>
+                  <div className="flex justify-between text-xs font-bold mb-1.5">
+                    <span style={{ color: 'var(--text-muted)' }}>Ejecución del límite</span>
+                    <span>{Math.round(detailBudget.pct)}%</span>
+                  </div>
                   <div
-                    className="h-full rounded-full"
-                    style={{
-                      width: `${detailBudget.pct}%`,
-                      background:
-                        detailBudget.pct > 90
-                          ? '#e11d48'
-                          : detailBudget.pct > 75
-                          ? '#f97316'
-                          : '#059669',
-                    }}
-                  />
+                    className="w-full h-2.5 rounded-full overflow-hidden"
+                    style={{ backgroundColor: 'var(--hover-bg)' }}
+                  >
+                    <div
+                      className="h-full rounded-full transition-all duration-500"
+                      style={{
+                        width: `${Math.min(100, Math.max(0, detailBudget.pct))}%`,
+                        background:
+                          detailBudget.pct > 90
+                            ? 'linear-gradient(90deg, #f43f5e, #e11d48)'
+                            : detailBudget.pct > 75
+                            ? 'linear-gradient(90deg, #f59e0b, #f97316)'
+                            : 'linear-gradient(90deg, #10b981, #059669)',
+                      }}
+                    />
+                  </div>
                 </div>
               </div>
-              <div className="flex gap-2.5 pt-3">
+
+              {/* Detail Grid */}
+              <div className="grid grid-cols-2 gap-3">
+                <div
+                  className="rounded-xl p-3 border"
+                  style={{ borderColor: 'var(--border-glass)' }}
+                >
+                  <span
+                    className="text-[11px] font-bold uppercase tracking-wider block mb-0.5"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    Límite Total
+                  </span>
+                  <span className="text-sm font-extrabold fn-money">
+                    {formatCurrency(detailBudget.budget.amount)}
+                  </span>
+                </div>
+                <div
+                  className="rounded-xl p-3 border"
+                  style={{ borderColor: 'var(--border-glass)' }}
+                >
+                  <span
+                    className="text-[11px] font-bold uppercase tracking-wider block mb-0.5"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    Gastado
+                  </span>
+                  <span className="text-sm font-extrabold fn-money text-rose-500">
+                    {formatCurrency(detailBudget.spent)}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex gap-2.5 pt-2">
                 <button
                   type="button"
                   onClick={() => {
@@ -442,16 +493,16 @@ export default function BudgetView() {
                     setDetailBudget(null);
                     openQuickModal('budget', b);
                   }}
-                  className="fn-btn-primary flex-1 py-2.5 text-sm"
+                  className="fn-btn-primary flex-1 py-2.5 text-sm inline-flex items-center justify-center gap-2"
                 >
-                  Editar
+                  <i className="fa-solid fa-pen-to-square" /> Editar
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDelete(detailBudget.budget)}
-                  className="flex-1 py-2.5 rounded-xl font-bold text-sm text-white bg-rose-600 hover:bg-rose-700 cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl font-bold text-sm text-white bg-rose-600 hover:bg-rose-700 cursor-pointer inline-flex items-center justify-center gap-2 transition"
                 >
-                  Eliminar
+                  <i className="fa-solid fa-trash" /> Eliminar
                 </button>
               </div>
             </div>

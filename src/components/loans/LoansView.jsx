@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import AccessibleModal from '../common/AccessibleModal';
+import AccessibleModal, { ModalHeader } from '../common/AccessibleModal';
 import { useFinova } from '../../context/FinovaContext';
 import { useConfirm } from '../../context/ConfirmContext';
 import { useToast } from '../../context/ToastContext';
@@ -817,28 +817,18 @@ export default function LoansView() {
       >
         {payLoan && payLoanMetrics && (
           <>
-            <div
-              className="px-5 py-4 border-b flex items-center justify-between"
-              style={{ borderColor: 'var(--border-glass)' }}
-            >
-              <h3 id="loan-pay-title" className="text-base font-extrabold m-0 flex items-center gap-2 truncate">
-                <i className="fa-solid fa-hand-holding-dollar text-emerald-500" />
-                Pago de: {payLoan.borrowerName}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setPayLoan(null)}
-                aria-label="Cerrar"
-                className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--hover-bg)] cursor-pointer text-lg"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                &times;
-              </button>
-            </div>
+            <ModalHeader
+              titleId="loan-pay-title"
+              title="Registrar Pago de Préstamo"
+              subtitle={payLoan.borrowerName}
+              icon="fa-solid fa-hand-holding-dollar"
+              iconGradient="linear-gradient(135deg, #10b981, #059669)"
+              onClose={() => setPayLoan(null)}
+            />
 
-            <form onSubmit={handlePaySubmit} className="p-5 space-y-4 overflow-y-auto">
+            <form onSubmit={handlePaySubmit} className="p-5 sm:p-6 space-y-4 overflow-y-auto">
               <div
-                className="grid grid-cols-3 gap-2 p-3 rounded-2xl border"
+                className="grid grid-cols-3 gap-2.5 p-3.5 rounded-2xl border"
                 style={{ backgroundColor: 'var(--input-bg)', borderColor: 'var(--border-glass)' }}
               >
                 <div>
@@ -868,18 +858,42 @@ export default function LoansView() {
               </div>
 
               <div>
-                <label className="text-xs font-bold block mb-1.5" style={{ color: 'var(--text-muted)' }}>
+                <label className="text-xs font-bold block mb-2" style={{ color: 'var(--text-muted)' }}>
                   <i className="fa-solid fa-tags mr-1.5" /> ¿Qué está pagando el deudor?
                 </label>
-                <select
-                  value={payType}
-                  onChange={(e) => handlePayTypeChange(e.target.value)}
-                  className="fn-select"
-                >
-                  <option value="interest">Pago de Intereses (Mensual / Acumulados)</option>
-                  <option value="principal">Abono / Pago al Capital del Préstamo</option>
-                  <option value="full">Pago Total (Liquidar Capital + Intereses)</option>
-                </select>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { value: 'interest', label: 'Intereses', icon: 'fa-percent' },
+                    { value: 'principal', label: 'Capital', icon: 'fa-coins' },
+                    { value: 'full', label: 'Liquidar', icon: 'fa-check-double' },
+                  ].map((opt) => {
+                    const active = payType === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => handlePayTypeChange(opt.value)}
+                        className="py-2.5 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+                        style={
+                          active
+                            ? {
+                                backgroundColor: 'var(--accent-brand-dim)',
+                                borderColor: 'var(--accent-brand-ring)',
+                                color: 'var(--brand-adaptive)',
+                              }
+                            : {
+                                backgroundColor: 'var(--input-bg)',
+                                borderColor: 'var(--border-control)',
+                                color: 'var(--text-muted)',
+                              }
+                        }
+                      >
+                        <i className={`fa-solid ${opt.icon} text-[11px]`} />
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               {/* Quick Fill Buttons */}
@@ -889,7 +903,7 @@ export default function LoansView() {
                     <button
                       type="button"
                       onClick={() => setPayAmount(String(payLoanMetrics.monthlyInterest))}
-                      className="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition hover:opacity-90"
                       style={{
                         backgroundColor: 'var(--accent-brand-dim)',
                         borderColor: 'var(--accent-brand-ring)',
@@ -902,7 +916,7 @@ export default function LoansView() {
                       <button
                         type="button"
                         onClick={() => setPayAmount(String(payLoanMetrics.interestRemaining))}
-                        className="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition hover:opacity-90"
                         style={{
                           backgroundColor: 'var(--accent-brand-dim)',
                           borderColor: 'var(--accent-brand-ring)',
@@ -918,7 +932,7 @@ export default function LoansView() {
                   <button
                     type="button"
                     onClick={() => setPayAmount(String(payLoanMetrics.principalRemaining))}
-                    className="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition hover:opacity-90"
                     style={{
                       backgroundColor: 'var(--accent-brand-dim)',
                       borderColor: 'var(--accent-brand-ring)',
@@ -932,7 +946,7 @@ export default function LoansView() {
                   <button
                     type="button"
                     onClick={() => setPayAmount(String(payLoanMetrics.totalRemaining))}
-                    className="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition hover:opacity-90"
                     style={{
                       backgroundColor: 'var(--accent-brand-dim)',
                       borderColor: 'var(--accent-brand-ring)',
@@ -944,20 +958,41 @@ export default function LoansView() {
                 )}
               </div>
 
-              <div>
-                <label className="text-xs font-bold block mb-1.5" style={{ color: 'var(--text-muted)' }}>
-                  Monto Pagado ($)
+              {/* Hero Amount Box */}
+              <div
+                className="rounded-2xl p-4 border text-center"
+                style={{
+                  backgroundColor: 'var(--input-bg)',
+                  borderColor: 'var(--border-control)',
+                }}
+              >
+                <label
+                  className="text-[11px] font-bold uppercase tracking-wider block mb-1"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  Monto Pagado
                 </label>
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0.01"
-                  required
-                  readOnly={payType === 'full'}
-                  value={payAmount}
-                  onChange={(e) => setPayAmount(e.target.value)}
-                  className="fn-input"
-                />
+                <div className="flex items-center justify-center gap-1.5">
+                  <span className="text-2xl font-extrabold text-emerald-500">$</span>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0.01"
+                    required
+                    placeholder="0"
+                    readOnly={payType === 'full'}
+                    value={payAmount}
+                    onChange={(e) => setPayAmount(e.target.value)}
+                    className="bg-transparent border-0 outline-none text-center text-2xl sm:text-3xl font-extrabold w-44 fn-money"
+                    style={{ color: 'var(--text-main)' }}
+                  />
+                </div>
+                <p
+                  className="text-xs font-bold mt-1 mb-0 fn-money"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  {formatCurrency(Number(payAmount) || 0)}
+                </p>
               </div>
 
               <div>
@@ -1008,7 +1043,11 @@ export default function LoansView() {
                 </div>
               </div>
 
-              <button type="submit" disabled={paying} className="fn-btn-primary w-full py-3 text-sm">
+              <button
+                type="submit"
+                disabled={paying}
+                className="fn-btn-primary w-full py-3 text-sm inline-flex items-center justify-center gap-2"
+              >
                 <i className="fa-solid fa-circle-check" />
                 {paying ? 'Registrando...' : 'Confirmar Pago'}
               </button>
@@ -1026,23 +1065,14 @@ export default function LoansView() {
       >
         {historyLoan && (
           <>
-            <div
-              className="px-5 py-4 border-b flex items-center justify-between"
-              style={{ borderColor: 'var(--border-glass)' }}
-            >
-              <h3 id="loan-history-title" className="text-base font-extrabold m-0 truncate">
-                Historial: {historyLoan.borrowerName}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setHistoryLoan(null)}
-                aria-label="Cerrar"
-                className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--hover-bg)] cursor-pointer text-lg"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                &times;
-              </button>
-            </div>
+            <ModalHeader
+              titleId="loan-history-title"
+              title="Historial del Préstamo"
+              subtitle={historyLoan.borrowerName}
+              icon="fa-solid fa-clock-rotate-left"
+              iconGradient="linear-gradient(135deg, #10b981, #0d9488)"
+              onClose={() => setHistoryLoan(null)}
+            />
 
             <div className="p-4 space-y-2.5 overflow-y-auto flex-1">
               {loadingHistory ? (
@@ -1147,24 +1177,14 @@ export default function LoansView() {
       >
         {editingHistItem && (
           <>
-            <div
-              className="px-5 py-4 border-b flex items-center justify-between"
-              style={{ borderColor: 'var(--border-glass)' }}
-            >
-              <h3 id="loan-hist-edit-title" className="text-base font-extrabold m-0 flex items-center gap-2">
-                <i className="fa-solid fa-pen-to-square" style={{ color: 'var(--brand-adaptive)' }} />
-                Editar Movimiento del Préstamo
-              </h3>
-              <button
-                type="button"
-                onClick={() => setEditingHistItem(null)}
-                aria-label="Cerrar"
-                className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--hover-bg)] cursor-pointer text-lg"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                &times;
-              </button>
-            </div>
+            <ModalHeader
+              titleId="loan-hist-edit-title"
+              title="Editar Movimiento"
+              subtitle="Ajuste en historial del préstamo"
+              icon="fa-solid fa-pen-to-square"
+              iconGradient="linear-gradient(135deg, #10b981, #059669)"
+              onClose={() => setEditingHistItem(null)}
+            />
 
             <form onSubmit={handleSaveEditedHist} className="p-5 space-y-4">
               <div

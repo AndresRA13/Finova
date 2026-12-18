@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { useTheme } from '../context/ThemeContext';
+import { usePWA } from '../context/PWAContext';
 import { useConfirm } from '../context/ConfirmContext';
 import { FinovaLogo } from '../components/common/FinovaLogo';
 import FinovaLoader from '../components/common/FinovaLoader';
 
 export default function LoginPage() {
   const { user, loading, login, register, loginWithGoogle, resetPassword } = useAuth();
-  const { canInstallPWA, triggerInstallPWA } = useTheme();
+  const { canInstallPWA, isIOS, isStandalone, triggerInstallPWA } = usePWA();
   const { showAlert } = useConfirm();
 
   const [view, setView] = useState('login'); // 'login' | 'register' | 'forgot'
@@ -32,6 +32,21 @@ export default function LoginPage() {
   if (user) {
     return <Navigate to="/dashboard" replace />;
   }
+
+  const showInstallBtn = !isStandalone && (canInstallPWA || isIOS);
+
+  const handleInstallClick = async () => {
+    if (canInstallPWA) {
+      await triggerInstallPWA();
+      return;
+    }
+    await showAlert({
+      icon: 'info',
+      title: 'Instalar Finova en iPhone / iPad',
+      text: 'En Safari, toca el botón "Compartir" (cuadro con flecha hacia arriba) y selecciona "Agregar a la pantalla de inicio".',
+      confirmText: 'Entendido',
+    });
+  };
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -157,11 +172,11 @@ export default function LoginPage() {
               </span>
             </div>
           </div>
-          {canInstallPWA && (
+          {showInstallBtn && (
             <button
               type="button"
-              onClick={triggerInstallPWA}
-              className="inline-flex items-center gap-2 bg-[#0a0a0a] text-white px-3.5 py-2 rounded-full text-xs font-bold cursor-pointer"
+              onClick={handleInstallClick}
+              className="inline-flex items-center gap-2 bg-[#0a0a0a] text-white px-3.5 py-2 rounded-full text-xs font-bold cursor-pointer hover:bg-emerald-700 transition"
             >
               <i className="fa-solid fa-download" aria-hidden="true" /> Instalar
             </button>
@@ -209,11 +224,11 @@ export default function LoginPage() {
                     Ingresa tus datos para acceder a tu cuenta en Firebase.
                   </p>
                 </div>
-                {canInstallPWA && (
+                {showInstallBtn && (
                   <button
                     type="button"
-                    onClick={triggerInstallPWA}
-                    className="hidden lg:inline-flex items-center gap-2 bg-[#0a0a0a] text-white px-3.5 py-2 rounded-full cursor-pointer text-xs font-bold shrink-0"
+                    onClick={handleInstallClick}
+                    className="hidden lg:inline-flex items-center gap-2 bg-[#0a0a0a] text-white px-3.5 py-2 rounded-full cursor-pointer text-xs font-bold shrink-0 hover:bg-emerald-700 transition"
                   >
                     <i className="fa-solid fa-download" aria-hidden="true" /> Instalar App
                   </button>

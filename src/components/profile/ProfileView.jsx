@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useFinova } from '../../context/FinovaContext';
-import { useTheme } from '../../context/ThemeContext';
+import { usePWA } from '../../context/PWAContext';
 import { useConfirm } from '../../context/ConfirmContext';
 import { useToast } from '../../context/ToastContext';
 import UserAvatar from '../common/UserAvatar';
@@ -11,7 +11,17 @@ import { AVATAR_PRESETS } from '../../utils/finance';
 function ProfileContent({ user, avatarIcon }) {
   const { updateUserProfile, resetPassword, logout } = useAuth();
   const { transactions, budgets, stats, pinEnabled, disablePin } = useFinova();
-  const { canInstallPWA, triggerInstallPWA } = useTheme();
+  const {
+    canInstallPWA,
+    isStandalone,
+    isIOS,
+    isOnline,
+    swReady,
+    updateAvailable,
+    triggerInstallPWA,
+    applyUpdate,
+    checkForUpdates,
+  } = usePWA();
   const { showAlert, confirm } = useConfirm();
   const { showToast } = useToast();
 
@@ -59,6 +69,10 @@ function ProfileContent({ user, avatarIcon }) {
   };
 
   const handleInstallPWA = async () => {
+    if (isStandalone) {
+      showToast('Finova ya está ejecutándose como app instalada', 'success');
+      return;
+    }
     if (canInstallPWA) {
       const res = await triggerInstallPWA();
       if (res.outcome === 'accepted') {
@@ -67,11 +81,24 @@ function ProfileContent({ user, avatarIcon }) {
       return;
     }
     await showAlert({
-      title: 'Instalación PWA',
-      text: 'Para instalar Finova en tu dispositivo, abre el menú de tu navegador y selecciona "Agregar a la pantalla de inicio" o "Instalar aplicación".',
+      title: isIOS ? 'Instalar en iPhone / iPad' : 'Instalación PWA',
+      text: isIOS
+        ? 'Abre esta página en Safari, toca el ícono "Compartir" y selecciona "Agregar a la pantalla de inicio".'
+        : 'Para instalar Finova en tu dispositivo, abre el menú de tu navegador y selecciona "Agregar a la pantalla de inicio" o "Instalar aplicación".',
       icon: 'info',
       confirmText: 'Entendido',
     });
+  };
+
+  const handleCheckUpdate = async () => {
+    const res = await checkForUpdates();
+    if (res.updated) {
+      showToast('Nueva actualización encontrada', 'success');
+    } else if (res.checked) {
+      showToast('Tienes la última versión instalada', 'info');
+    } else {
+      showToast('No se pudo verificar actualizaciones sin conexión', 'warning');
+    }
   };
 
   const handleDisablePin = async () => {
@@ -337,22 +364,61 @@ function ProfileContent({ user, avatarIcon }) {
               <img
                 src="/assets/icons/icon-192x192.png"
                 alt="Finova Icon"
-                className="w-12 h-12 rounded-xl object-contain bg-black shrink-0"
+                className="w-12 h-12 rounded-xl object-contain bg-black shrink-0 border border-emerald-500/30"
               />
               <div>
-                <h4 className="text-sm font-bold m-0">Aplicación Web (PWA)</h4>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h4 className="text-sm font-bold m-0">Aplicación Web Progresiva (PWA)</h4>
+                  <span
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      isStandalone
+                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                        : 'bg-zinc-500/15 text-zinc-500'
+                    }`}
+                  >
+                    {isStandalone ? 'Instalada' : 'Modo Navegador'}
+                  </span>
+                  {swReady && (
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                      {isOnline ? 'Lista Offline' : 'Sin Conexión'}
+                    </span>
+                  )}
+                </div>
                 <p className="text-xs m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                  Instala Finova en tu dispositivo para acceder rápidamente desde tu pantalla de inicio.
+                  {isStandalone
+                    ? 'Estás usando Finova como aplicación instalada con soporte offline.'
+                    : 'Instala Finova en tu dispositivo para acceder como app nativa y usarla sin conexión.'}
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={handleInstallPWA}
-              className="fn-btn-secondary px-3.5 py-2 text-xs shrink-0"
-            >
-              <i className="fa-solid fa-download" /> Instalar App
-            </button>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {updateAvailable && (
+                <button
+                  type="button"
+                  onClick={applyUpdate}
+                  className="fn-btn-primary px-3.5 py-2 text-xs"
+                >
+                  <i className="fa-solid fa-rotate" /> Actualizar
+                </button>
+              )}
+              {!isStandalone && (
+                <button
+                  type="button"
+                  onClick={handleInstallPWA}
+                  className="fn-btn-secondary px-3.5 py-2 text-xs"
+                >
+                  <i className="fa-solid fa-download" /> Instalar App
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={handleCheckUpdate}
+                className="fn-btn-secondary px-3 py-2 text-xs"
+                title="Buscar actualizaciones"
+              >
+                <i className="fa-solid fa-arrows-rotate" />
+              </button>
+            </div>
           </div>
 
           <div

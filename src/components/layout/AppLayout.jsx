@@ -6,11 +6,13 @@ import MobileQuickActionModal from './MobileQuickActionModal';
 import MobileMenuModal from './MobileMenuModal';
 import PinLockScreen from '../common/PinLockScreen';
 import GlobalModalsHost from '../modals/GlobalModalsHost';
+import { usePWA } from '../../context/PWAContext';
 
 export default function AppLayout() {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [quickActionOpen, setQuickActionOpen] = useState(false);
   const [quickMenuOpen, setQuickMenuOpen] = useState(false);
+  const { isOnline, updateAvailable, applyUpdate, dismissUpdate } = usePWA();
 
   return (
     <div
@@ -32,6 +34,52 @@ export default function AppLayout() {
           onOpenMobileMenu={() => setMobileSidebarOpen(true)}
           isMobileMenuOpen={mobileSidebarOpen}
         />
+
+        {(!isOnline || updateAvailable) && (
+          <div className="px-3.5 sm:px-6 lg:px-8 pt-3 space-y-2 no-print">
+            {!isOnline && (
+              <div
+                role="status"
+                className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl border text-xs font-semibold bg-amber-500/12 border-amber-500/35 text-amber-700 dark:text-amber-300"
+              >
+                <span className="flex items-center gap-2">
+                  <i className="fa-solid fa-triangle-exclamation" aria-hidden="true" />
+                  Sin conexión a internet · Navegando con datos en caché local
+                </span>
+              </div>
+            )}
+
+            {updateAvailable && (
+              <div
+                role="status"
+                className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl border text-xs font-semibold bg-emerald-500/12 border-emerald-500/35 text-emerald-700 dark:text-emerald-300"
+              >
+                <span className="flex items-center gap-2">
+                  <i className="fa-solid fa-cloud-arrow-down" aria-hidden="true" />
+                  Hay una nueva versión de Finova lista para aplicar.
+                </span>
+                <div className="flex items-center gap-2 ml-auto">
+                  <button
+                    type="button"
+                    onClick={applyUpdate}
+                    className="px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer transition"
+                  >
+                    Actualizar ahora
+                  </button>
+                  <button
+                    type="button"
+                    onClick={dismissUpdate}
+                    aria-label="Ocultar aviso de actualización"
+                    className="w-6 h-6 rounded-full flex items-center justify-center hover:bg-black/10 dark:hover:bg-white/10 cursor-pointer"
+                  >
+                    &times;
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
         <div className="p-3.5 sm:p-6 lg:px-8 lg:py-6 flex-1">
           <Outlet />
         </div>

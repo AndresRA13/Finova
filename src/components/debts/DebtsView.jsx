@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import AccessibleModal from '../common/AccessibleModal';
+import AccessibleModal, { ModalHeader } from '../common/AccessibleModal';
 import { useFinova } from '../../context/FinovaContext';
 import { useConfirm } from '../../context/ConfirmContext';
 import { useToast } from '../../context/ToastContext';
@@ -450,55 +450,79 @@ export default function DebtsView() {
         open={Boolean(payDebt)}
         onClose={() => setPayDebt(null)}
         titleId="debt-pay-title"
-        maxWidth="max-w-[480px]"
+        maxWidth="max-w-[490px]"
       >
         {payDebt && (
           <>
-            <div
-              className="px-5 py-4 border-b flex items-center justify-between"
-              style={{ borderColor: 'var(--border-glass)' }}
-            >
-              <h3 id="debt-pay-title" className="text-base font-extrabold m-0 flex items-center gap-2 truncate">
-                <i
-                  className={`fa-solid ${
-                    payDebt.type === 'payable'
-                      ? 'fa-hand-holding-dollar text-rose-500'
-                      : 'fa-hand-holding-hand text-emerald-500'
-                  }`}
-                />
-                {payDebt.type === 'payable'
-                  ? `Registrar Pago a: ${payDebt.personOrEntity}`
-                  : `Registrar Cobro de: ${payDebt.personOrEntity}`}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setPayDebt(null)}
-                aria-label="Cerrar"
-                className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--hover-bg)] cursor-pointer text-lg"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                &times;
-              </button>
-            </div>
+            <ModalHeader
+              titleId="debt-pay-title"
+              title={
+                payDebt.type === 'payable'
+                  ? 'Registrar Pago de Deuda'
+                  : 'Registrar Cobro de Cuenta'
+              }
+              subtitle={payDebt.personOrEntity}
+              icon={
+                payDebt.type === 'payable'
+                  ? 'fa-solid fa-hand-holding-dollar'
+                  : 'fa-solid fa-hand-holding-hand'
+              }
+              iconGradient={
+                payDebt.type === 'payable'
+                  ? 'linear-gradient(135deg, #f43f5e, #e11d48)'
+                  : 'linear-gradient(135deg, #10b981, #059669)'
+              }
+              onClose={() => setPayDebt(null)}
+            />
 
-            <form onSubmit={handlePaySubmit} className="p-5 space-y-4">
-              <div>
-                <label className="text-xs font-bold block mb-1.5" style={{ color: 'var(--text-muted)' }}>
-                  Monto a {payDebt.type === 'payable' ? 'Pagar' : 'Cobrar'} / Abonar ($)
+            <form onSubmit={handlePaySubmit} className="p-5 sm:p-6 space-y-4">
+              {/* Hero Amount Input */}
+              <div
+                className="rounded-2xl p-4 border text-center"
+                style={{
+                  backgroundColor: 'var(--input-bg)',
+                  borderColor: 'var(--border-control)',
+                }}
+              >
+                <label
+                  className="text-[11px] font-bold uppercase tracking-wider block mb-1"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  Monto a {payDebt.type === 'payable' ? 'Pagar' : 'Cobrar'} / Abonar
                 </label>
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0.01"
-                  required
-                  value={payAmount}
-                  onChange={(e) => setPayAmount(e.target.value)}
-                  className="fn-input"
-                />
+                <div className="flex items-center justify-center gap-1.5">
+                  <span
+                    className={`text-2xl font-extrabold ${
+                      payDebt.type === 'payable' ? 'text-rose-500' : 'text-emerald-500'
+                    }`}
+                  >
+                    $
+                  </span>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0.01"
+                    required
+                    placeholder="0"
+                    value={payAmount}
+                    onChange={(e) => setPayAmount(e.target.value)}
+                    className="bg-transparent border-0 outline-none text-center text-2xl sm:text-3xl font-extrabold w-44 fn-money"
+                    style={{ color: 'var(--text-main)' }}
+                  />
+                </div>
+                <p
+                  className="text-xs font-bold mt-1 mb-0 fn-money"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  {formatCurrency(Number(payAmount) || 0)}
+                </p>
               </div>
 
               <div>
-                <label className="text-xs font-bold block mb-1.5" style={{ color: 'var(--text-muted)' }}>
+                <label
+                  className="text-xs font-bold block mb-1.5"
+                  style={{ color: 'var(--text-muted)' }}
+                >
                   <i className="fa-solid fa-building-columns mr-1.5" />
                   {payDebt.type === 'payable'
                     ? 'Pagar desde el Fondo / Cuenta'
@@ -527,33 +551,45 @@ export default function DebtsView() {
                 </small>
               </div>
 
-              <div>
-                <label className="text-xs font-bold block mb-1.5" style={{ color: 'var(--text-muted)' }}>
-                  Descripción / Nota
-                </label>
-                <input
-                  type="text"
-                  placeholder="Ej. Abono mensual cuota #2"
-                  value={payDesc}
-                  onChange={(e) => setPayDesc(e.target.value)}
-                  className="fn-input"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label
+                    className="text-xs font-bold block mb-1.5"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    Fecha de Pago
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    value={payDate}
+                    onChange={(e) => setPayDate(e.target.value)}
+                    className="fn-input"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    className="text-xs font-bold block mb-1.5"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    Descripción / Nota
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ej. Abono mensual cuota #2"
+                    value={payDesc}
+                    onChange={(e) => setPayDesc(e.target.value)}
+                    className="fn-input"
+                  />
+                </div>
               </div>
 
-              <div>
-                <label className="text-xs font-bold block mb-1.5" style={{ color: 'var(--text-muted)' }}>
-                  Fecha de Pago
-                </label>
-                <input
-                  type="date"
-                  required
-                  value={payDate}
-                  onChange={(e) => setPayDate(e.target.value)}
-                  className="fn-input"
-                />
-              </div>
-
-              <button type="submit" disabled={paying} className="fn-btn-primary w-full py-3 text-sm">
+              <button
+                type="submit"
+                disabled={paying}
+                className="fn-btn-primary w-full py-3 text-sm inline-flex items-center justify-center gap-2"
+              >
                 <i className="fa-solid fa-circle-check" />
                 {paying ? 'Procesando...' : 'Confirmar Operación'}
               </button>
@@ -571,23 +607,14 @@ export default function DebtsView() {
       >
         {historyDebt && (
           <>
-            <div
-              className="px-5 py-4 border-b flex items-center justify-between"
-              style={{ borderColor: 'var(--border-glass)' }}
-            >
-              <h3 id="debt-history-title" className="text-base font-extrabold m-0 truncate">
-                Historial: {historyDebt.personOrEntity}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setHistoryDebt(null)}
-                aria-label="Cerrar"
-                className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--hover-bg)] cursor-pointer text-lg"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                &times;
-              </button>
-            </div>
+            <ModalHeader
+              titleId="debt-history-title"
+              title="Historial de Cuenta"
+              subtitle={historyDebt.personOrEntity}
+              icon="fa-solid fa-clock-rotate-left"
+              iconGradient="linear-gradient(135deg, #0ea5e9, #2563eb)"
+              onClose={() => setHistoryDebt(null)}
+            />
 
             <div className="p-4 space-y-2.5 overflow-y-auto flex-1">
               {loadingHistory ? (

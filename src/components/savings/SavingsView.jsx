@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import AccessibleModal from '../common/AccessibleModal';
+import AccessibleModal, { ModalHeader } from '../common/AccessibleModal';
 import { useFinova } from '../../context/FinovaContext';
 import { useConfirm } from '../../context/ConfirmContext';
 import { useToast } from '../../context/ToastContext';
@@ -409,81 +409,162 @@ export default function SavingsView() {
         open={Boolean(txGoal)}
         onClose={() => setTxGoal(null)}
         titleId="savings-tx-title"
-        maxWidth="max-w-[460px]"
+        maxWidth="max-w-[480px]"
       >
         {txGoal && (
           <>
-            <div
-              className="px-5 py-4 border-b flex items-center justify-between"
-              style={{ borderColor: 'var(--border-glass)' }}
-            >
-              <h3 id="savings-tx-title" className="text-base font-extrabold m-0 truncate">
-                Operación: {txGoal.name}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setTxGoal(null)}
-                aria-label="Cerrar"
-                className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--hover-bg)] cursor-pointer text-lg"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                &times;
-              </button>
-            </div>
-            <form onSubmit={handleOperationSubmit} className="p-5 space-y-4">
+            <ModalHeader
+              titleId="savings-tx-title"
+              title={opType === 'deposit' ? 'Depositar / Abonar a Meta' : 'Retirar de Meta'}
+              subtitle={txGoal.name}
+              icon={
+                opType === 'deposit'
+                  ? 'fa-solid fa-piggy-bank'
+                  : 'fa-solid fa-money-bill-transfer'
+              }
+              iconGradient={
+                opType === 'deposit'
+                  ? 'linear-gradient(135deg, #10b981, #059669)'
+                  : 'linear-gradient(135deg, #f97316, #ea580c)'
+              }
+              onClose={() => setTxGoal(null)}
+            />
+            <form onSubmit={handleOperationSubmit} className="p-5 sm:p-6 space-y-4">
+              {/* Segmented Operation Type */}
               <div>
-                <label className="text-xs font-bold block mb-1.5" style={{ color: 'var(--text-muted)' }}>
+                <label
+                  className="text-xs font-bold block mb-2"
+                  style={{ color: 'var(--text-muted)' }}
+                >
                   Tipo de Operación
                 </label>
-                <select
-                  value={opType}
-                  onChange={(e) => setOpType(e.target.value)}
-                  className="fn-select"
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setOpType('deposit')}
+                    className="py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-all"
+                    style={
+                      opType === 'deposit'
+                        ? {
+                            backgroundColor: 'rgba(16, 185, 129, 0.14)',
+                            borderColor: '#10b981',
+                            color: '#10b981',
+                          }
+                        : {
+                            backgroundColor: 'var(--input-bg)',
+                            borderColor: 'var(--border-control)',
+                            color: 'var(--text-muted)',
+                          }
+                    }
+                  >
+                    <i className="fa-solid fa-arrow-down" />
+                    Depositar / Abonar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setOpType('withdraw')}
+                    className="py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-all"
+                    style={
+                      opType === 'withdraw'
+                        ? {
+                            backgroundColor: 'rgba(249, 115, 22, 0.14)',
+                            borderColor: '#f97316',
+                            color: '#f97316',
+                          }
+                        : {
+                            backgroundColor: 'var(--input-bg)',
+                            borderColor: 'var(--border-control)',
+                            color: 'var(--text-muted)',
+                          }
+                    }
+                  >
+                    <i className="fa-solid fa-arrow-up" />
+                    Retirar Dinero
+                  </button>
+                </div>
+              </div>
+
+              {/* Hero Amount Input */}
+              <div
+                className="rounded-2xl p-4 border text-center"
+                style={{
+                  backgroundColor: 'var(--input-bg)',
+                  borderColor: 'var(--border-control)',
+                }}
+              >
+                <label
+                  className="text-[11px] font-bold uppercase tracking-wider block mb-1"
+                  style={{ color: 'var(--text-muted)' }}
                 >
-                  <option value="deposit">Depositar / Abonar a la Meta</option>
-                  <option value="withdraw">Retirar Dinero de la Meta</option>
-                </select>
-              </div>
-              <div>
-                <label className="text-xs font-bold block mb-1.5" style={{ color: 'var(--text-muted)' }}>
-                  Monto ($)
+                  Monto de la Operación
                 </label>
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0.01"
-                  required
-                  placeholder="Ingrese el monto"
-                  value={opAmount}
-                  onChange={(e) => setOpAmount(e.target.value)}
-                  className="fn-input"
-                />
+                <div className="flex items-center justify-center gap-1.5">
+                  <span
+                    className={`text-2xl font-extrabold ${
+                      opType === 'deposit' ? 'text-emerald-500' : 'text-orange-500'
+                    }`}
+                  >
+                    $
+                  </span>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0.01"
+                    required
+                    placeholder="0"
+                    value={opAmount}
+                    onChange={(e) => setOpAmount(e.target.value)}
+                    className="bg-transparent border-0 outline-none text-center text-2xl sm:text-3xl font-extrabold w-44 fn-money"
+                    style={{ color: 'var(--text-main)' }}
+                  />
+                </div>
+                <p
+                  className="text-xs font-bold mt-1 mb-0 fn-money"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  {formatCurrency(Number(opAmount) || 0)}
+                </p>
               </div>
-              <div>
-                <label className="text-xs font-bold block mb-1.5" style={{ color: 'var(--text-muted)' }}>
-                  Descripción / Nota
-                </label>
-                <input
-                  type="text"
-                  placeholder="Ej. Ahorro quincenal o Retiro para repuesto"
-                  value={opDesc}
-                  onChange={(e) => setOpDesc(e.target.value)}
-                  className="fn-input"
-                />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label
+                    className="text-xs font-bold block mb-1.5"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    Fecha
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    value={opDate}
+                    onChange={(e) => setOpDate(e.target.value)}
+                    className="fn-input"
+                  />
+                </div>
+                <div>
+                  <label
+                    className="text-xs font-bold block mb-1.5"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    Descripción / Nota
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ej. Ahorro quincenal"
+                    value={opDesc}
+                    onChange={(e) => setOpDesc(e.target.value)}
+                    className="fn-input"
+                  />
+                </div>
               </div>
-              <div>
-                <label className="text-xs font-bold block mb-1.5" style={{ color: 'var(--text-muted)' }}>
-                  Fecha
-                </label>
-                <input
-                  type="date"
-                  required
-                  value={opDate}
-                  onChange={(e) => setOpDate(e.target.value)}
-                  className="fn-input"
-                />
-              </div>
-              <button type="submit" disabled={savingOp} className="fn-btn-primary w-full py-3 text-sm">
+
+              <button
+                type="submit"
+                disabled={savingOp}
+                className="fn-btn-primary w-full py-3 text-sm inline-flex items-center justify-center gap-2"
+              >
+                <i className="fa-solid fa-circle-check" />
                 {savingOp ? 'Procesando...' : 'Confirmar Operación'}
               </button>
             </form>
@@ -500,23 +581,14 @@ export default function SavingsView() {
       >
         {historyGoal && (
           <>
-            <div
-              className="px-5 py-4 border-b flex items-center justify-between"
-              style={{ borderColor: 'var(--border-glass)' }}
-            >
-              <h3 id="savings-history-title" className="text-base font-extrabold m-0 truncate">
-                Historial: {historyGoal.name}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setHistoryGoal(null)}
-                aria-label="Cerrar"
-                className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--hover-bg)] cursor-pointer text-lg"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                &times;
-              </button>
-            </div>
+            <ModalHeader
+              titleId="savings-history-title"
+              title="Historial de Meta"
+              subtitle={historyGoal.name}
+              icon="fa-solid fa-clock-rotate-left"
+              iconGradient="linear-gradient(135deg, #10b981, #0d9488)"
+              onClose={() => setHistoryGoal(null)}
+            />
 
             <div className="p-4 space-y-2.5 overflow-y-auto flex-1">
               {loadingHistory ? (

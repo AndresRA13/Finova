@@ -377,6 +377,32 @@ body.privacy-active .fn-money:hover {
   50% { transform: scaleY(1); opacity: 1; }
 }
 
+@keyframes fnOrbitSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fnOrbitReverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes fnPulseRing {
+  0% { transform: scale(0.9); opacity: 0.65; }
+  75% { transform: scale(1.26); opacity: 0; }
+  100% { transform: scale(1.26); opacity: 0; }
+}
+
+@keyframes fnEqBar {
+  0%, 100% { transform: scaleY(0.32); opacity: 0.5; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes fnFloatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
 @keyframes fnShake {
   0%, 100% { transform: translateX(0); }
   20%, 60% { transform: translateX(-7px); }
@@ -388,7 +414,28 @@ body.privacy-active .fn-money:hover {
 }
 
 .fn-shimmer-bar {
-  animation: fnShimmerBar 1.7s ease-in-out infinite;
+  animation: fnShimmerBar 1.55s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.fn-orbit-spin {
+  animation: fnOrbitSpin 2.2s linear infinite;
+}
+
+.fn-orbit-reverse {
+  animation: fnOrbitReverse 7.5s linear infinite;
+}
+
+.fn-pulse-ring {
+  animation: fnPulseRing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.fn-eq-bar {
+  transform-origin: bottom center;
+  animation: fnEqBar 1s ease-in-out infinite;
+}
+
+.fn-float-slow {
+  animation: fnFloatSlow 3.4s ease-in-out infinite;
 }
 
 .fn-shake {

@@ -86,7 +86,24 @@ export function FinovaProvider({ children }) {
     return Boolean(en && code);
   });
 
-  const [quickModal, setQuickModal] = useState(null);
+  const [quickModal, setQuickModal] = useState(() => {
+    if (typeof window === 'undefined') return null;
+    const action = new URLSearchParams(window.location.search).get('action');
+    if (action === 'income' || action === 'expense' || action === 'transfer') {
+      return { type: action, item: null };
+    }
+    return null;
+  });
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('action')) {
+      params.delete('action');
+      const query = params.toString();
+      const nextUrl = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+      window.history.replaceState({}, '', nextUrl);
+    }
+  }, []);
   const processingLoanAccrualsRef = useRef(false);
   const syncedInitialThemeRef = useRef(false);
 
