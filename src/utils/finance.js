@@ -12,29 +12,48 @@ export const LANGUAGE_OPTIONS = [
 ];
 
 export const EXPENSE_CATEGORIES = [
-  { value: 'food', label: 'Comida y Bebida', icon: 'fa-utensils', color: '#f97316', bg: 'rgba(249,115,22,0.14)' },
-  { value: 'transportation', label: 'Transporte', icon: 'fa-car-side', color: '#0ea5e9', bg: 'rgba(14,165,233,0.14)' },
-  { value: 'shopping', label: 'Compras', icon: 'fa-bag-shopping', color: '#ec4899', bg: 'rgba(236,72,153,0.14)' },
+  { value: 'mercado', label: 'Mercado', icon: 'fa-cart-shopping', color: '#f97316', bg: 'rgba(249,115,22,0.14)' },
+  { value: 'restaurantes', label: 'Restaurantes', icon: 'fa-utensils', color: '#ea580c', bg: 'rgba(234,88,12,0.14)' },
+  { value: 'arriendo', label: 'Arriendo', icon: 'fa-house', color: '#6366f1', bg: 'rgba(99,102,241,0.14)' },
+  { value: 'utilities', label: 'Servicios', icon: 'fa-bolt', color: '#eab308', bg: 'rgba(234,179,8,0.14)' },
+  { value: 'suscripciones', label: 'Suscripciones', icon: 'fa-repeat', color: '#7c3aed', bg: 'rgba(124,58,237,0.14)' },
+  { value: 'ropa', label: 'Ropa', icon: 'fa-shirt', color: '#ec4899', bg: 'rgba(236,72,153,0.14)' },
   { value: 'entertainment', label: 'Entretenimiento', icon: 'fa-gamepad', color: '#8b5cf6', bg: 'rgba(139,92,246,0.14)' },
-  { value: 'utilities', label: 'Servicios Básicos', icon: 'fa-bolt', color: '#eab308', bg: 'rgba(234,179,8,0.14)' },
   { value: 'healthcare', label: 'Salud', icon: 'fa-heart-pulse', color: '#ef4444', bg: 'rgba(239,68,68,0.14)' },
   { value: 'education', label: 'Educación', icon: 'fa-graduation-cap', color: '#06b6d4', bg: 'rgba(6,182,212,0.14)' },
-  { value: 'travel', label: 'Viajes', icon: 'fa-plane', color: '#14b8a6', bg: 'rgba(20,184,166,0.14)' },
-  { value: 'other', label: 'Otro', icon: 'fa-wallet', color: '#64748b', bg: 'rgba(100,116,139,0.14)' },
+  { value: 'cuidado_personal', label: 'Cuidado personal', icon: 'fa-spa', color: '#d946ef', bg: 'rgba(217,70,239,0.14)' },
+  { value: 'transportation', label: 'Transporte', icon: 'fa-bus', color: '#0ea5e9', bg: 'rgba(14,165,233,0.14)' },
+  { value: 'gasolina', label: 'Gasolina', icon: 'fa-gas-pump', color: '#0284c7', bg: 'rgba(2,132,199,0.14)' },
+  { value: 'hijos', label: 'Hijos', icon: 'fa-child', color: '#f59e0b', bg: 'rgba(245,158,11,0.14)' },
+  { value: 'mascotas', label: 'Mascotas', icon: 'fa-paw', color: '#a855f7', bg: 'rgba(168,85,247,0.14)' },
+  { value: 'regalos', label: 'Regalos', icon: 'fa-gift', color: '#e11d48', bg: 'rgba(225,29,72,0.14)' },
+  { value: 'other_expense', label: 'Otros gastos', icon: 'fa-wallet', color: '#64748b', bg: 'rgba(100,116,139,0.14)' },
 ];
 
 export const INCOME_CATEGORIES = [
   { value: 'salary', label: 'Salario', icon: 'fa-sack-dollar', color: '#059669', bg: 'rgba(5,150,105,0.14)' },
-  { value: 'freelance', label: 'Trabajo Freelance', icon: 'fa-laptop-code', color: '#0d9488', bg: 'rgba(13,148,136,0.14)' },
-  { value: 'investment', label: 'Inversión', icon: 'fa-chart-line', color: '#10b981', bg: 'rgba(16,185,129,0.14)' },
+  { value: 'freelance', label: 'Freelance', icon: 'fa-laptop-code', color: '#0d9488', bg: 'rgba(13,148,136,0.14)' },
+  { value: 'bonos', label: 'Bonos', icon: 'fa-award', color: '#f59e0b', bg: 'rgba(245,158,11,0.14)' },
+  { value: 'investment', label: 'Inversiones', icon: 'fa-chart-line', color: '#10b981', bg: 'rgba(16,185,129,0.14)' },
+  { value: 'arriendo_recibido', label: 'Arriendo recibido', icon: 'fa-key', color: '#6366f1', bg: 'rgba(99,102,241,0.14)' },
+  { value: 'other_income', label: 'Otros ingresos', icon: 'fa-coins', color: '#64748b', bg: 'rgba(100,116,139,0.14)' },
+];
+
+const LEGACY_CATEGORY_META = [
+  { value: 'food', label: 'Comida y Bebida', icon: 'fa-utensils', color: '#f97316', bg: 'rgba(249,115,22,0.14)' },
+  { value: 'shopping', label: 'Compras', icon: 'fa-bag-shopping', color: '#ec4899', bg: 'rgba(236,72,153,0.14)' },
+  { value: 'travel', label: 'Viajes', icon: 'fa-plane', color: '#14b8a6', bg: 'rgba(20,184,166,0.14)' },
   { value: 'gift', label: 'Regalo', icon: 'fa-gift', color: '#f59e0b', bg: 'rgba(245,158,11,0.14)' },
   { value: 'other', label: 'Otro', icon: 'fa-wallet', color: '#64748b', bg: 'rgba(100,116,139,0.14)' },
 ];
 
-export const ALL_CATEGORY_META = [...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES].reduce((acc, item) => {
-  if (!acc[item.value]) acc[item.value] = item;
-  return acc;
-}, {});
+export const ALL_CATEGORY_META = [...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES, ...LEGACY_CATEGORY_META].reduce(
+  (acc, item) => {
+    if (!acc[item.value]) acc[item.value] = item;
+    return acc;
+  },
+  {}
+);
 
 export function getCategoryMeta(category) {
   return (
@@ -54,18 +73,35 @@ export function formatCategory(category) {
 
 export function getCategorySynonyms(category) {
   const synonymsMap = {
-    salary: ['salario', 'sueldo', 'nomina', 'pago', 'ingreso', 'trabajo', 'empleo', 'mes'],
+    // Income
+    salary: ['salario', 'sueldo', 'nomina', 'pago', 'ingreso', 'trabajo', 'empleo', 'mes', 'quincena'],
     freelance: ['freelance', 'proyectos', 'contrato', 'honorarios', 'trabajo', 'independiente', 'servicio'],
-    investment: ['inversion', 'rendimientos', 'intereses', 'dividendos', 'bolsa', 'cripto', 'ganancia'],
-    gift: ['regalo', 'premio', 'donacion', 'bono', 'obsequio'],
+    bonos: ['bono', 'bonos', 'prima', 'comision', 'incentivo', 'extra', 'premio'],
+    investment: ['inversion', 'inversiones', 'rendimientos', 'intereses', 'dividendos', 'bolsa', 'cripto', 'ganancia', 'cdt'],
+    arriendo_recibido: ['arriendo', 'alquiler', 'renta', 'canon', 'inquilino', 'inmueble', 'propiedad'],
+    other_income: ['otro', 'otros', 'otros ingresos', 'varios', 'diversos', 'entrada'],
+    // Expense
+    mercado: ['mercado', 'supermercado', 'viveres', 'despensa', 'comida', 'alimentos', 'frutas', 'verduras', 'd1', 'ara', 'exito'],
+    restaurantes: ['restaurante', 'restaurantes', 'comida', 'almuerzo', 'cena', 'desayuno', 'domicilio', 'rappi', 'cafe', 'bebida'],
+    arriendo: ['arriendo', 'alquiler', 'renta', 'vivienda', 'apartamento', 'casa', 'administracion', 'hipoteca'],
+    utilities: ['servicios', 'basicos', 'luz', 'energia', 'agua', 'gas', 'internet', 'telefono', 'celular', 'factura', 'recibo', 'publicos'],
+    suscripciones: ['suscripcion', 'suscripciones', 'netflix', 'spotify', 'youtube', 'disney', 'amazon', 'prime', 'hbo', 'icloud', 'chatgpt', 'app'],
+    ropa: ['ropa', 'vestimenta', 'calzado', 'zapatos', 'camisa', 'pantalon', 'tienda', 'moda', 'accesorios'],
+    entertainment: ['entretenimiento', 'cine', 'juegos', 'diversion', 'ocio', 'salida', 'fiesta', 'concierto', 'bar'],
+    healthcare: ['salud', 'medico', 'farmacia', 'medicina', 'drogueria', 'hospital', 'doctor', 'eps', 'dientes', 'odontologia', 'consulta'],
+    education: ['educacion', 'curso', 'colegio', 'universidad', 'libros', 'estudios', 'pension', 'matricula', 'clases'],
+    cuidado_personal: ['cuidado personal', 'peluqueria', 'barberia', 'salon', 'cosmeticos', 'skincare', 'gym', 'gimnasio', 'spa', 'aseo', 'perfume'],
+    transportation: ['transporte', 'uber', 'didi', 'indrive', 'taxi', 'bus', 'transmilenio', 'metro', 'pasaje', 'peaje', 'parqueadero', 'moto', 'carro'],
+    gasolina: ['gasolina', 'combustible', 'tanqueo', 'acpm', 'corriente', 'extra', 'estacion', 'terpel', 'primax'],
+    hijos: ['hijos', 'bebe', 'panales', 'juguete', 'juguetes', 'utiles', 'niños', 'ninos', 'colegio', 'lonchera'],
+    mascotas: ['mascotas', 'perro', 'gato', 'veterinario', 'concentrado', 'comida mascota', 'arena', 'guarderia'],
+    regalos: ['regalo', 'regalos', 'obsequio', 'detalle', 'cumpleanos', 'aniversario', 'navidad'],
+    other_expense: ['otro', 'otros', 'otros gastos', 'varios', 'gastos varios', 'diversos', 'imprevisto'],
+    // Legacy
     food: ['comida', 'bebida', 'alimentacion', 'supermercado', 'almuerzo', 'cena', 'desayuno', 'restaurante', 'mercado', 'viveres'],
-    transportation: ['transporte', 'gasolina', 'uber', 'taxi', 'bus', 'pasaje', 'auto', 'vehiculo', 'carro', 'mantenimiento', 'peaje'],
     shopping: ['compras', 'ropa', 'tienda', 'mercado', 'articulos', 'calzado', 'tecnologia', 'zapatos'],
-    entertainment: ['entretenimiento', 'cine', 'juegos', 'diversion', 'netflix', 'ocio', 'salida', 'fiesta', 'subscripcion', 'suscripcion'],
-    utilities: ['servicios', 'basicos', 'luz', 'agua', 'gas', 'internet', 'telefono', 'factura', 'recibo', 'publicos'],
-    healthcare: ['salud', 'medico', 'farmacia', 'medicina', 'hospital', 'doctor', 'eps', 'dientes', 'odontologia'],
-    education: ['educacion', 'curso', 'colegio', 'universidad', 'libros', 'estudios', 'pension', 'matricula'],
     travel: ['viajes', 'vuelo', 'hotel', 'hospedaje', 'vacaciones', 'turismo', 'tiquetes', 'pasaje'],
+    gift: ['regalo', 'premio', 'donacion', 'bono', 'obsequio'],
     other: ['otro', 'varios', 'gastos varios', 'diversos'],
   };
   return synonymsMap[category] || [];

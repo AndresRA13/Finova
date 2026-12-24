@@ -562,7 +562,17 @@ export function FinovaProvider({ children }) {
     };
   }, [transactions, accounts, savings, loans, debts]);
 
-  const financialAlerts = useMemo(() => {
+  // Track dismissed/read alert IDs per user (merged with Firebase users/{uid}/settings/readAlerts)
+  const [localReadAlerts, setLocalReadAlerts] = useState(() => {
+    try {
+      const saved = localStorage.getItem('finova_read_alerts');
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  const allFinancialAlerts = useMemo(() => {
     const alerts = [];
     const todayStr = getLocalTodayStr();
     const currentMonth = getCurrentMonthStr();
@@ -632,6 +642,66 @@ export function FinovaProvider({ children }) {
 
     return alerts;
   }, [debts, loans, budgets, transactions, settings.budgetAlerts, settings.currency]);
+
+  const financialAlerts = useMemo(() => {
+    const remoteRead = settings.readAlerts && typeof settings.readAlerts === 'object'
+      ? settings.readAlerts
+      : {};
+    const localRead = uid && localReadAlerts[uid] && typeof localReadAlerts[uid] === 'object'
+      ? localReadAlerts[uid]
+      : {};
+    return allFinancialAlerts.filter((alert) => !remoteRead[alert.id] && !localRead[alert.id]);
+  }, [allFinancialAlerts, settings.readAlerts, localReadAlerts, uid]);
+
+  const markAlertAsRead = useCallback(
+    async (alertId) => {
+      if (!alertId || !uid) return;
+      const patch = { [alertId]: true };
+      setRawSettings((prev) => ({
+        ...prev,
+        readAlerts: { ...(prev.readAlerts || {}), ...patch },
+      }));
+      setLocalReadAlerts((prev) => {
+        const next = {
+          ...prev,
+          [uid]: { ...(prev[uid] || {}), ...patch },
+        };
+        try {
+          localStorage.setItem('finova_read_alerts', JSON.stringify(next));
+        } catch {
+          // Ignore storage quota errors
+        }
+        return next;
+      });
+      await update(ref(db, `users/${uid}/settings/readAlerts`), patch);
+    },
+    [uid]
+  );
+
+  const markAllAlertsAsRead = useCallback(async () => {
+    if (!uid || financialAlerts.length === 0) return;
+    const patch = {};
+    financialAlerts.forEach((alert) => {
+      patch[alert.id] = true;
+    });
+    setRawSettings((prev) => ({
+      ...prev,
+      readAlerts: { ...(prev.readAlerts || {}), ...patch },
+    }));
+    setLocalReadAlerts((prev) => {
+      const next = {
+        ...prev,
+        [uid]: { ...(prev[uid] || {}), ...patch },
+      };
+      try {
+        localStorage.setItem('finova_read_alerts', JSON.stringify(next));
+      } catch {
+        // Ignore storage quota errors
+      }
+      return next;
+    });
+    await update(ref(db, `users/${uid}/settings/readAlerts`), patch);
+  }, [uid, financialAlerts]);
 
   // --- CRUD: TRANSACTIONS & TRANSFERS ---
   const addTransaction = useCallback(
@@ -1554,6 +1624,8 @@ export function FinovaProvider({ children }) {
         dataReady,
         stats,
         financialAlerts,
+        markAlertAsRead,
+        markAllAlertsAsRead,
         formatCurrency,
         getAccountBalance,
         lockMethod,

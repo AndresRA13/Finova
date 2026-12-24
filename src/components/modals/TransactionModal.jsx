@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import AccessibleModal, { ModalHeader } from '../common/AccessibleModal';
 import { useFinova } from '../../context/FinovaContext';
 import { useToast } from '../../context/ToastContext';
@@ -6,6 +6,7 @@ import { useConfirm } from '../../context/ConfirmContext';
 import {
   EXPENSE_CATEGORIES,
   INCOME_CATEGORIES,
+  getCategoryMeta,
   getLocalTodayStr,
 } from '../../utils/finance';
 
@@ -24,6 +25,14 @@ function TransactionForm({ type, editItem, onClose }) {
   const [description, setDescription] = useState(editItem?.description ?? '');
   const [date, setDate] = useState(editItem?.date || getLocalTodayStr());
   const [saving, setSaving] = useState(false);
+  const categoryScrollRef = useRef(null);
+
+  const scrollCategories = (direction) => {
+    categoryScrollRef.current?.scrollBy({
+      left: direction * 200,
+      behavior: 'smooth',
+    });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -140,12 +149,59 @@ function TransactionForm({ type, editItem, onClose }) {
           )}
         </div>
 
-        {/* Visual Category Chips */}
-        <div>
-          <label className="text-xs font-bold block mb-2" style={{ color: 'var(--text-muted)' }}>
-            Categoría
-          </label>
-          <div className="grid grid-cols-3 gap-2">
+        {/* Visual Category Chips (Horizontal Carousel) */}
+        <div className="min-w-0">
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <label className="text-xs font-bold shrink-0" style={{ color: 'var(--text-muted)' }}>
+                Categoría
+              </label>
+              {category && !categories.some((c) => c.value === category) && (
+                <span
+                  className="text-[10px] font-bold px-2 py-0.5 rounded-full truncate"
+                  style={{
+                    backgroundColor: getCategoryMeta(category).bg,
+                    color: getCategoryMeta(category).color,
+                  }}
+                >
+                  Actual: {getCategoryMeta(category).label}
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center gap-1.5 shrink-0">
+              <span
+                className="sm:hidden text-[10px] font-semibold inline-flex items-center gap-1"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                <i className="fa-solid fa-arrows-left-right text-[9px]" aria-hidden="true" />
+                Desliza
+              </span>
+              <button
+                type="button"
+                onClick={() => scrollCategories(-1)}
+                aria-label="Categorías anteriores"
+                className="hidden sm:inline-flex w-6 h-6 rounded-full border items-center justify-center text-[10px] cursor-pointer transition-colors hover:bg-[var(--hover-bg)]"
+                style={{ borderColor: 'var(--border-glass)', color: 'var(--text-muted)' }}
+              >
+                <i className="fa-solid fa-chevron-left" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollCategories(1)}
+                aria-label="Siguientes categorías"
+                className="hidden sm:inline-flex w-6 h-6 rounded-full border items-center justify-center text-[10px] cursor-pointer transition-colors hover:bg-[var(--hover-bg)]"
+                style={{ borderColor: 'var(--border-glass)', color: 'var(--text-muted)' }}
+              >
+                <i className="fa-solid fa-chevron-right" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            ref={categoryScrollRef}
+            className="flex flex-nowrap gap-2 overflow-x-auto snap-x snap-mandatory py-1 pb-2.5 px-0.5 scroll-smooth"
+          >
             {categories.map((cat) => {
               const active = category === cat.value;
               return (
@@ -153,21 +209,22 @@ function TransactionForm({ type, editItem, onClose }) {
                   key={cat.value}
                   type="button"
                   onClick={() => setCategory(cat.value)}
-                  className={`p-2.5 rounded-xl border flex flex-col items-center justify-center gap-1.5 text-center transition-all cursor-pointer ${
-                    active ? 'shadow-xs scale-[1.02]' : 'hover:border-[var(--border-control)]'
+                  className={`shrink-0 snap-start w-[88px] sm:w-[92px] min-h-[70px] p-2 rounded-2xl border flex flex-col items-center justify-center gap-1.5 text-center transition-all cursor-pointer ${
+                    active ? 'shadow-sm ring-1 ring-inset' : 'hover:border-[var(--border-control)]'
                   }`}
                   style={{
                     backgroundColor: active ? cat.bg : 'var(--input-bg)',
                     borderColor: active ? cat.color : 'var(--border-glass)',
+                    '--tw-ring-color': active ? cat.color : 'transparent',
                   }}
                 >
                   <i
-                    className={`fa-solid ${cat.icon} text-sm`}
+                    className={`fa-solid ${cat.icon} text-base`}
                     style={{ color: cat.color }}
                     aria-hidden="true"
                   />
                   <span
-                    className="text-[11px] font-bold leading-tight truncate max-w-full"
+                    className="text-[10.5px] font-bold leading-tight line-clamp-2 max-w-full"
                     style={{ color: active ? 'var(--text-main)' : 'var(--text-muted)' }}
                   >
                     {cat.label}

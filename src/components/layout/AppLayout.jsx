@@ -28,7 +28,7 @@ export default function AppLayout() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex-1 flex flex-col min-w-0 lg:overflow-y-auto scroll-smooth pb-24 md:pb-10 outline-none"
+        className="flex-1 flex flex-col min-w-0 overflow-x-clip lg:overflow-y-auto scroll-smooth pb-24 md:pb-10 outline-none"
       >
         <Topbar
           onOpenMobileMenu={() => setMobileSidebarOpen(true)}
@@ -88,46 +88,47 @@ export default function AppLayout() {
       {/* Mobile Bottom Navigation Bar (< md) */}
       <nav
         aria-label="Navegación rápida móvil"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] flex items-center justify-around backdrop-blur-md no-print"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t px-1.5 pt-2 pb-[max(0.55rem,env(safe-area-inset-bottom))] grid grid-cols-5 items-center backdrop-blur-md no-print"
         style={{
           backgroundColor: 'var(--bg-topbar)',
           borderColor: 'var(--border-glass)',
+          transform: 'translateZ(0)',
         }}
       >
         <NavLink
           to="/dashboard"
           className={({ isActive }) =>
-            `flex flex-col items-center justify-center gap-0.5 py-1 px-3 rounded-xl min-w-[56px] text-[10px] font-bold transition-colors ${
+            `flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-bold leading-none transition-colors ${
               isActive ? 'text-emerald-600 dark:text-emerald-400' : ''
             }`
           }
           style={({ isActive }) => (!isActive ? { color: 'var(--text-muted)' } : undefined)}
         >
-          <i className="fa-solid fa-house text-base" aria-hidden="true" />
+          <i className="fa-solid fa-house text-base mb-0.5" aria-hidden="true" />
           <span>Inicio</span>
         </NavLink>
 
         <NavLink
           to="/expenses"
           className={({ isActive }) =>
-            `flex flex-col items-center justify-center gap-0.5 py-1 px-3 rounded-xl min-w-[56px] text-[10px] font-bold transition-colors ${
+            `flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-bold leading-none transition-colors ${
               isActive ? 'text-emerald-600 dark:text-emerald-400' : ''
             }`
           }
           style={({ isActive }) => (!isActive ? { color: 'var(--text-muted)' } : undefined)}
         >
-          <i className="fa-solid fa-money-bill-trend-up text-base" aria-hidden="true" />
+          <i className="fa-solid fa-money-bill-trend-up text-base mb-0.5" aria-hidden="true" />
           <span>Gastos</span>
         </NavLink>
 
         {/* Center Floating Action Button */}
-        <div className="relative -top-3.5 flex items-center justify-center">
+        <div className="flex items-center justify-center">
           <button
             type="button"
             onClick={() => setQuickActionOpen(true)}
             aria-label="Añadir registro rápido"
             title="Acción rápida"
-            className="w-13 h-13 rounded-full text-white flex items-center justify-center shadow-[0_8px_22px_rgba(5,150,105,0.42)] active:scale-95 transition-transform cursor-pointer border-4"
+            className="-mt-7 w-13 h-13 rounded-full text-white flex items-center justify-center shadow-[0_8px_22px_rgba(5,150,105,0.42)] active:scale-95 transition-transform cursor-pointer border-4 shrink-0"
             style={{
               background: 'linear-gradient(135deg, #10b981, #059669)',
               borderColor: 'var(--bg-topbar)',
@@ -140,24 +141,24 @@ export default function AppLayout() {
         <NavLink
           to="/income"
           className={({ isActive }) =>
-            `flex flex-col items-center justify-center gap-0.5 py-1 px-3 rounded-xl min-w-[56px] text-[10px] font-bold transition-colors ${
+            `flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-bold leading-none transition-colors ${
               isActive ? 'text-emerald-600 dark:text-emerald-400' : ''
             }`
           }
           style={({ isActive }) => (!isActive ? { color: 'var(--text-muted)' } : undefined)}
         >
-          <i className="fa-solid fa-arrow-trend-up text-base" aria-hidden="true" />
+          <i className="fa-solid fa-arrow-trend-up text-base mb-0.5" aria-hidden="true" />
           <span>Ingresos</span>
         </NavLink>
 
         <button
           type="button"
           onClick={() => setQuickMenuOpen(true)}
-          className="flex flex-col items-center justify-center gap-0.5 py-1 px-3 rounded-xl min-w-[56px] text-[10px] font-bold cursor-pointer"
+          className="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[10px] font-bold leading-none cursor-pointer"
           style={{ color: 'var(--text-muted)' }}
           aria-label="Abrir menú de navegación"
         >
-          <i className="fa-solid fa-table-cells-large text-base" aria-hidden="true" />
+          <i className="fa-solid fa-table-cells-large text-base mb-0.5" aria-hidden="true" />
           <span>Menú</span>
         </button>
       </nav>

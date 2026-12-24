@@ -3,7 +3,7 @@ import AccessibleModal, { ModalHeader } from '../common/AccessibleModal';
 import { useFinova } from '../../context/FinovaContext';
 import { useToast } from '../../context/ToastContext';
 import { useConfirm } from '../../context/ConfirmContext';
-import { EXPENSE_CATEGORIES, getCurrentMonthStr } from '../../utils/finance';
+import { EXPENSE_CATEGORIES, getCategoryMeta, getCurrentMonthStr } from '../../utils/finance';
 
 function BudgetForm({ editItem, onClose }) {
   const { addBudget, updateBudget, formatCurrency } = useFinova();
@@ -95,10 +95,23 @@ function BudgetForm({ editItem, onClose }) {
         </div>
 
         <div>
-          <label className="text-xs font-bold block mb-2" style={{ color: 'var(--text-muted)' }}>
-            Categoría
-          </label>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <label className="text-xs font-bold" style={{ color: 'var(--text-muted)' }}>
+              Categoría
+            </label>
+            {category && !EXPENSE_CATEGORIES.some((c) => c.value === category) && (
+              <span
+                className="text-[11px] font-bold px-2 py-0.5 rounded-full"
+                style={{
+                  backgroundColor: getCategoryMeta(category).bg,
+                  color: getCategoryMeta(category).color,
+                }}
+              >
+                Actual: {getCategoryMeta(category).label}
+              </span>
+            )}
+          </div>
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-[224px] sm:max-h-[248px] overflow-y-auto pr-1">
             {EXPENSE_CATEGORIES.map((c) => {
               const active = category === c.value;
               return (
@@ -106,7 +119,7 @@ function BudgetForm({ editItem, onClose }) {
                   key={c.value}
                   type="button"
                   onClick={() => setCategory(c.value)}
-                  className={`p-2.5 rounded-xl border flex flex-col items-center justify-center gap-1.5 text-center transition-all cursor-pointer ${
+                  className={`p-2 rounded-xl border flex flex-col items-center justify-center gap-1 text-center transition-all cursor-pointer min-h-[62px] ${
                     active ? 'shadow-xs scale-[1.02]' : 'hover:border-[var(--border-control)]'
                   }`}
                   style={{
@@ -116,7 +129,7 @@ function BudgetForm({ editItem, onClose }) {
                 >
                   <i className={`fa-solid ${c.icon} text-sm`} style={{ color: c.color }} />
                   <span
-                    className="text-[11px] font-bold leading-tight truncate max-w-full"
+                    className="text-[10.5px] font-bold leading-tight line-clamp-2 max-w-full"
                     style={{ color: active ? 'var(--text-main)' : 'var(--text-muted)' }}
                   >
                     {c.label}

@@ -24,7 +24,16 @@ export default function Topbar({ onOpenMobileMenu, isMobileMenuOpen }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { isDark, toggleTheme, isPrivacy, togglePrivacy } = useTheme();
-  const { financialAlerts, lockEnabled, biometricEnabled, lockApp, openQuickModal, updateSettings } = useFinova();
+  const {
+    financialAlerts,
+    markAlertAsRead,
+    markAllAlertsAsRead,
+    lockEnabled,
+    biometricEnabled,
+    lockApp,
+    openQuickModal,
+    updateSettings,
+  } = useFinova();
   const { user, avatarIcon, effectivePhotoURL } = useAuth();
 
   const [notifOpen, setNotifOpen] = useState(false);
@@ -186,21 +195,41 @@ export default function Topbar({ onOpenMobileMenu, isMobileMenuOpen }) {
                 }}
               >
                 <div
-                  className="px-4 py-3.5 border-b flex justify-between items-center"
+                  className="px-4 py-3.5 border-b flex justify-between items-center gap-2"
                   style={{
                     backgroundColor: 'var(--input-bg)',
                     borderColor: 'var(--border-glass)',
                   }}
                 >
-                  <h3 className="text-[15px] font-bold m-0" style={{ color: 'var(--text-main)' }}>
-                    Centro de Alertas
-                  </h3>
-                  <span
-                    className="text-[11px] font-bold uppercase"
-                    style={{ color: 'var(--brand-adaptive)' }}
-                  >
-                    {totalAlerts === 0 ? 'Todo al día' : `${totalAlerts} Avisos`}
-                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-[15px] font-bold m-0" style={{ color: 'var(--text-main)' }}>
+                      Centro de Alertas
+                    </h3>
+                    <span
+                      className="text-[11px] font-bold uppercase"
+                      style={{ color: 'var(--brand-adaptive)' }}
+                    >
+                      {totalAlerts === 0 ? 'Todo al día' : `${totalAlerts} Avisos`}
+                    </span>
+                  </div>
+                  {totalAlerts > 0 && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        markAllAlertsAsRead();
+                      }}
+                      className="px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer shrink-0 transition-colors hover:opacity-90 inline-flex items-center gap-1"
+                      style={{
+                        backgroundColor: 'var(--accent-brand-dim)',
+                        borderColor: 'var(--accent-brand-ring)',
+                        color: 'var(--brand-adaptive)',
+                      }}
+                    >
+                      <i className="fa-solid fa-check-double text-[10px]" aria-hidden="true" />
+                      Marcar todas
+                    </button>
+                  )}
                 </div>
 
                 <div className="overflow-y-auto p-2.5 max-h-[360px]">
@@ -214,30 +243,47 @@ export default function Topbar({ onOpenMobileMenu, isMobileMenuOpen }) {
                     </div>
                   ) : (
                     financialAlerts.map((alert) => (
-                      <button
+                      <div
                         key={alert.id}
-                        type="button"
-                        onClick={() => {
-                          setNotifOpen(false);
-                          navigate(alert.route);
-                        }}
-                        className="w-full text-left p-3 rounded-xl mb-1.5 flex gap-3 border border-transparent hover:border-[var(--border-glass)] hover:bg-[var(--hover-bg)] transition-colors cursor-pointer"
+                        className="w-full p-2.5 rounded-xl mb-1.5 flex items-start gap-2 border border-transparent hover:border-[var(--border-glass)] hover:bg-[var(--hover-bg)] transition-colors"
                       >
-                        <i
-                          aria-hidden="true"
-                          className={`fa-solid ${alert.icon} text-lg mt-0.5 ${
-                            alert.severity === 'danger' ? 'text-rose-500' : 'text-amber-500'
-                          }`}
-                        />
-                        <div className="min-w-0 flex-1">
-                          <b className="block text-[13px] mb-0.5 truncate" style={{ color: 'var(--text-main)' }}>
-                            {alert.title}
-                          </b>
-                          <p className="text-xs leading-snug m-0 fn-money" style={{ color: 'var(--text-muted)' }}>
-                            {alert.description}
-                          </p>
-                        </div>
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setNotifOpen(false);
+                            navigate(alert.route);
+                          }}
+                          className="flex gap-3 min-w-0 flex-1 text-left bg-transparent border-0 p-0.5 cursor-pointer"
+                        >
+                          <i
+                            aria-hidden="true"
+                            className={`fa-solid ${alert.icon} text-lg mt-0.5 shrink-0 ${
+                              alert.severity === 'danger' ? 'text-rose-500' : 'text-amber-500'
+                            }`}
+                          />
+                          <div className="min-w-0 flex-1">
+                            <b className="block text-[13px] mb-0.5 truncate" style={{ color: 'var(--text-main)' }}>
+                              {alert.title}
+                            </b>
+                            <p className="text-xs leading-snug m-0 fn-money" style={{ color: 'var(--text-muted)' }}>
+                              {alert.description}
+                            </p>
+                          </div>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            markAlertAsRead(alert.id);
+                          }}
+                          aria-label={`Marcar como leída: ${alert.title}`}
+                          title="Marcar como leída"
+                          className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 cursor-pointer transition-colors hover:bg-emerald-500/15 hover:text-emerald-600 dark:hover:text-emerald-400"
+                          style={{ color: 'var(--text-muted)' }}
+                        >
+                          <i className="fa-solid fa-check text-xs" aria-hidden="true" />
+                        </button>
+                      </div>
                     ))
                   )}
                 </div>

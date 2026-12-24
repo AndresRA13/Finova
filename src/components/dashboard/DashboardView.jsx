@@ -258,7 +258,7 @@ export default function DashboardView() {
   };
 
   return (
-    <div className="animate-fadeIn space-y-5">
+    <div className="animate-fadeIn space-y-5 min-w-0">
       {/* Executive Hero Strip */}
       <div className="fn-card p-4 sm:px-6 sm:py-5 flex justify-between items-center flex-wrap gap-4">
         <div className="min-w-0">
@@ -318,7 +318,7 @@ export default function DashboardView() {
               Saldo Total
             </span>
             <h3
-              className="text-2xl sm:text-[28px] xl:text-[19px] 2xl:text-[22px] font-extrabold leading-tight mb-1.5 tracking-tight tabular-nums whitespace-nowrap fn-money"
+              className="text-2xl sm:text-[28px] xl:text-[19px] 2xl:text-[22px] font-extrabold leading-tight mb-1.5 tracking-tight tabular-nums truncate xl:whitespace-nowrap fn-money"
               style={{ color: isDark ? '#ffffff' : '#0a0a0a' }}
             >
               {formatCurrency(stats.balance)}
@@ -357,7 +357,7 @@ export default function DashboardView() {
               Gastos Totales
             </span>
             <h3
-              className="text-2xl sm:text-[28px] xl:text-[19px] 2xl:text-[22px] font-extrabold leading-tight mb-1.5 tracking-tight tabular-nums whitespace-nowrap fn-money"
+              className="text-2xl sm:text-[28px] xl:text-[19px] 2xl:text-[22px] font-extrabold leading-tight mb-1.5 tracking-tight tabular-nums truncate xl:whitespace-nowrap fn-money"
               style={{ color: isDark ? '#ffffff' : '#0a0a0a' }}
             >
               {formatCurrency(stats.expenses)}
@@ -386,7 +386,7 @@ export default function DashboardView() {
             <span className="text-[13px] xl:text-xs font-bold block mb-2.5 xl:mb-2 text-white">
               Ingresos Totales
             </span>
-            <h3 className="text-2xl sm:text-[28px] xl:text-[19px] 2xl:text-[22px] font-extrabold leading-tight mb-1.5 tracking-tight text-white! tabular-nums whitespace-nowrap fn-money">
+            <h3 className="text-2xl sm:text-[28px] xl:text-[19px] 2xl:text-[22px] font-extrabold leading-tight mb-1.5 tracking-tight text-white! tabular-nums truncate xl:whitespace-nowrap fn-money">
               {formatCurrency(stats.income)}
             </h3>
             <span className="text-[11px] font-semibold inline-flex items-center gap-1.5 text-white/95">
@@ -406,7 +406,7 @@ export default function DashboardView() {
             <span className="text-[13px] xl:text-xs font-bold block mb-2.5 xl:mb-2 text-white">
               Tasa de Ahorro
             </span>
-            <h3 className="text-2xl sm:text-[28px] xl:text-[19px] 2xl:text-[22px] font-extrabold leading-tight mb-1.5 tracking-tight text-white! tabular-nums whitespace-nowrap">
+            <h3 className="text-2xl sm:text-[28px] xl:text-[19px] 2xl:text-[22px] font-extrabold leading-tight mb-1.5 tracking-tight text-white! tabular-nums truncate xl:whitespace-nowrap">
               {stats.savingsRate}%
             </h3>
             <span className="text-[11px] font-semibold inline-flex items-center gap-1.5 text-white/95">
@@ -423,14 +423,14 @@ export default function DashboardView() {
       </div>
 
       {/* Secondary Quick Financial Metrics */}
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 min-w-0">
         <button
           type="button"
           onClick={() => navigate('/savings')}
-          className="fn-card px-4 py-3.5 sm:px-5 sm:py-4 xl:px-4 flex items-center gap-3 xl:gap-2.5 text-left cursor-pointer"
+          className="fn-card px-3 py-3 sm:px-5 sm:py-4 xl:px-4 flex items-center gap-2.5 sm:gap-3 xl:gap-2.5 text-left cursor-pointer min-w-0 overflow-hidden"
         >
           <div
-            className="w-10 h-10 xl:w-9 xl:h-9 rounded-xl flex items-center justify-center text-base xl:text-sm shrink-0 bg-pink-500/12 text-pink-500"
+            className="w-9 h-9 sm:w-10 sm:h-10 xl:w-9 xl:h-9 rounded-xl flex items-center justify-center text-sm sm:text-base xl:text-sm shrink-0 bg-pink-500/12 text-pink-500"
             aria-hidden="true"
           >
             <i className="fa-solid fa-piggy-bank" />
@@ -439,7 +439,7 @@ export default function DashboardView() {
             <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-0.5 truncate" style={{ color: 'var(--text-muted)' }}>
               Total en Metas
             </p>
-            <h4 className="text-base sm:text-lg xl:text-[15px] 2xl:text-[17px] font-extrabold m-0 tabular-nums leading-tight whitespace-nowrap fn-money">
+            <h4 className="text-sm sm:text-lg xl:text-[15px] 2xl:text-[17px] font-extrabold m-0 tabular-nums leading-tight truncate xl:whitespace-nowrap fn-money">
               {formatCurrency(stats.totalSavings)}
             </h4>
           </div>
@@ -448,10 +448,10 @@ export default function DashboardView() {
         <button
           type="button"
           onClick={() => navigate('/loans')}
-          className="fn-card px-4 py-3.5 sm:px-5 sm:py-4 xl:px-4 flex items-center gap-3 xl:gap-2.5 text-left cursor-pointer"
+          className="fn-card px-3 py-3 sm:px-5 sm:py-4 xl:px-4 flex items-center gap-2.5 sm:gap-3 xl:gap-2.5 text-left cursor-pointer min-w-0 overflow-hidden"
         >
           <div
-            className="w-10 h-10 xl:w-9 xl:h-9 rounded-xl flex items-center justify-center text-base xl:text-sm shrink-0 bg-emerald-500/12 text-emerald-600 dark:text-emerald-400"
+            className="w-9 h-9 sm:w-10 sm:h-10 xl:w-9 xl:h-9 rounded-xl flex items-center justify-center text-sm sm:text-base xl:text-sm shrink-0 bg-emerald-500/12 text-emerald-600 dark:text-emerald-400"
             aria-hidden="true"
           >
             <i className="fa-solid fa-file-invoice-dollar" />
@@ -460,7 +460,7 @@ export default function DashboardView() {
             <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-0.5 truncate" style={{ color: 'var(--text-muted)' }}>
               Préstamos x Cobrar
             </p>
-            <h4 className="text-base sm:text-lg xl:text-[15px] 2xl:text-[17px] font-extrabold m-0 tabular-nums leading-tight whitespace-nowrap fn-money">
+            <h4 className="text-sm sm:text-lg xl:text-[15px] 2xl:text-[17px] font-extrabold m-0 tabular-nums leading-tight truncate xl:whitespace-nowrap fn-money">
               {formatCurrency(stats.totalLoansPending)}
             </h4>
           </div>
@@ -469,10 +469,10 @@ export default function DashboardView() {
         <button
           type="button"
           onClick={() => navigate('/debts')}
-          className="fn-card px-4 py-3.5 sm:px-5 sm:py-4 xl:px-4 flex items-center gap-3 xl:gap-2.5 text-left cursor-pointer"
+          className="fn-card px-3 py-3 sm:px-5 sm:py-4 xl:px-4 flex items-center gap-2.5 sm:gap-3 xl:gap-2.5 text-left cursor-pointer min-w-0 overflow-hidden"
         >
           <div
-            className="w-10 h-10 xl:w-9 xl:h-9 rounded-xl flex items-center justify-center text-base xl:text-sm shrink-0 bg-rose-500/12 text-rose-500"
+            className="w-9 h-9 sm:w-10 sm:h-10 xl:w-9 xl:h-9 rounded-xl flex items-center justify-center text-sm sm:text-base xl:text-sm shrink-0 bg-rose-500/12 text-rose-500"
             aria-hidden="true"
           >
             <i className="fa-solid fa-hand-holding-dollar" />
@@ -481,7 +481,7 @@ export default function DashboardView() {
             <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-0.5 truncate" style={{ color: 'var(--text-muted)' }}>
               Deudas x Pagar
             </p>
-            <h4 className="text-base sm:text-lg xl:text-[15px] 2xl:text-[17px] font-extrabold m-0 tabular-nums leading-tight whitespace-nowrap fn-money">
+            <h4 className="text-sm sm:text-lg xl:text-[15px] 2xl:text-[17px] font-extrabold m-0 tabular-nums leading-tight truncate xl:whitespace-nowrap fn-money">
               {formatCurrency(stats.totalDebtsPayable)}
             </h4>
           </div>
@@ -490,10 +490,10 @@ export default function DashboardView() {
         <button
           type="button"
           onClick={() => navigate('/accounts')}
-          className="fn-card px-4 py-3.5 sm:px-5 sm:py-4 xl:px-4 flex items-center gap-3 xl:gap-2.5 text-left cursor-pointer"
+          className="fn-card px-3 py-3 sm:px-5 sm:py-4 xl:px-4 flex items-center gap-2.5 sm:gap-3 xl:gap-2.5 text-left cursor-pointer min-w-0 overflow-hidden"
         >
           <div
-            className="w-10 h-10 xl:w-9 xl:h-9 rounded-xl flex items-center justify-center text-base xl:text-sm shrink-0 bg-[#0a0a0a] text-white"
+            className="w-9 h-9 sm:w-10 sm:h-10 xl:w-9 xl:h-9 rounded-xl flex items-center justify-center text-sm sm:text-base xl:text-sm shrink-0 bg-[#0a0a0a] text-white"
             aria-hidden="true"
           >
             <i className="fa-solid fa-layer-group" />
@@ -502,7 +502,7 @@ export default function DashboardView() {
             <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-0.5 truncate" style={{ color: 'var(--text-muted)' }}>
               Fondos Activos
             </p>
-            <h4 className="text-base sm:text-lg xl:text-[15px] 2xl:text-[17px] font-extrabold m-0 leading-tight whitespace-nowrap">
+            <h4 className="text-sm sm:text-lg xl:text-[15px] 2xl:text-[17px] font-extrabold m-0 leading-tight truncate xl:whitespace-nowrap">
               {accounts.length} {accounts.length === 1 ? 'cuenta' : 'cuentas'} · {loans.length + debts.length} reg.
             </h4>
           </div>
@@ -510,7 +510,7 @@ export default function DashboardView() {
       </div>
 
       {/* Mis Fondos y Cuentas */}
-      <div className="fn-card p-4 sm:p-6">
+      <div className="fn-card p-4 sm:p-6 min-w-0 overflow-hidden">
         <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
           <div className="flex items-center gap-2.5">
             <i
@@ -566,11 +566,11 @@ export default function DashboardView() {
       </div>
 
       {/* Charts Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
-        <div className="fn-card p-4 sm:p-5 h-[310px] sm:h-[340px]">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 min-w-0">
+        <div className="fn-card p-4 sm:p-5 h-[310px] sm:h-[340px] min-w-0 overflow-hidden">
           <canvas ref={lineCanvasRef} />
         </div>
-        <div className="fn-card p-4 sm:p-5 h-[310px] sm:h-[340px]">
+        <div className="fn-card p-4 sm:p-5 h-[310px] sm:h-[340px] min-w-0 overflow-hidden">
           <canvas ref={doughnutCanvasRef} />
         </div>
       </div>
